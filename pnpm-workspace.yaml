@@ -5,6 +5,9 @@ allowBuilds:
   nx: true
   workerd: true
 
+overrides:
+  "minimatch@<=11.0.9": "11.0.10"
+
 catalog:
   "@babel/core": "8.1.5"
   "@cloudflare/vite-plugin": "2.0.3"
