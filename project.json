@@ -3,6 +3,12 @@
   "targets": {
     "actions-lock": {
       "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "{workspaceRoot}/.github/actions/*/action.yml",
+        "{workspaceRoot}/.github/workflows/*.yml"
+      ],
+      "outputs": ["{workspaceRoot}/.github/actions-lock.json"],
       "options": {
         "command": "gh actions-lock"
       }
