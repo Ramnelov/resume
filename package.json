@@ -13,6 +13,7 @@
   },
   "devDependencies": {
     "@types/node": "catalog:",
+    "cf": "catalog:",
     "husky": "catalog:",
     "nx": "catalog:",
     "oxfmt": "catalog:",

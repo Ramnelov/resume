@@ -11,7 +11,9 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt .",
-    "format:check": "oxfmt --check ."
+    "format:check": "oxfmt --check .",
+    "deploy": "cf deploy",
+    "dev": "cf dev"
   },
   "dependencies": {
     "react": "catalog:",
@@ -20,6 +22,7 @@
   },
   "devDependencies": {
     "@babel/core": "catalog:",
+    "@cloudflare/vite-plugin": "^2.0.3",
     "@rolldown/plugin-babel": "catalog:",
     "@types/babel__core": "catalog:",
     "@types/react": "catalog:",
