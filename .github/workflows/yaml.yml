@@ -19,6 +19,9 @@ jobs:
   verify-frontend:
     name: Verify frontend
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
 
     steps:
       - uses: actions/checkout@v6
@@ -34,6 +37,9 @@ jobs:
   build-frontend:
     name: Build frontend
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
 
     steps:
       - uses: actions/checkout@v6
@@ -46,6 +52,9 @@ jobs:
   deploy-frontend:
     name: Deploy frontend
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
     needs:
       - verify-frontend
       - build-frontend
