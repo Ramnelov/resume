@@ -1,0 +1,50 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 1
+    groups:
+      react:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "react-markdown"
+          - "@types/react"
+          - "@types/react-dom"
+      vite:
+        patterns:
+          - "@rolldown/*"
+          - "@vitejs/*"
+          - "vite"
+      cloudflare:
+        patterns:
+          - "@cloudflare/*"
+          - "cf"
+      nx:
+        patterns:
+          - "nx"
+      typescript:
+        patterns:
+          - "@types/node"
+          - "typescript"
+      babel:
+        patterns:
+          - "@babel/*"
+          - "@types/babel__core"
+          - "babel-plugin-react-compiler"
+      code-quality:
+        patterns:
+          - "husky"
+          - "oxfmt"
+          - "oxlint"
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 1
