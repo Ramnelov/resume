@@ -46,8 +46,8 @@ jobs:
 
       - uses: ./.github/actions/pnpm-install
 
-      - name: Build Cloudflare output
-        run: pnpm cf build
+      - name: Build
+        run: pnpm build
 
   deploy-frontend:
     name: Deploy frontend
