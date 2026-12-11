@@ -1,0 +1,11 @@
+{
+  "name": "resume",
+  "targets": {
+    "actions-lock": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "gh actions-lock"
+      }
+    }
+  }
+}

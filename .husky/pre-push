@@ -1,2 +1,2 @@
-pn nx run-many -t lint typecheck build --outputStyle=static
+pn nx run-many -t lint typecheck build actions-lock --outputStyle=static
 test -z "$(git status --porcelain)" || exit 1

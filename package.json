@@ -2,13 +2,7 @@
   "name": "resume",
   "private": true,
   "scripts": {
-    "typecheck": "nx run-many -t typecheck --outputStyle=static",
-    "lint": "nx run-many -t lint --outputStyle=static",
-    "lint:fix": "nx run-many -t lint:fix --outputStyle=static",
-    "format": "nx run-many -t format --outputStyle=static",
-    "format:check": "nx run-many -t format:check --outputStyle=static",
-    "check": "nx run-many -t typecheck lint format:check --outputStyle=static",
-    "build": "nx run-many -t build --outputStyle=static",
+    "check": "nx run-many -t format:check typecheck lint  build --outputStyle=static",
     "prepare": "husky"
   },
   "devDependencies": {
