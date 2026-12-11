@@ -6,7 +6,7 @@ allowBuilds:
   workerd: true
 
 catalog:
-  "@babel/core": "7.29.13"
+  "@babel/core": "8.1.5"
   "@cloudflare/vite-plugin": "2.0.3"
   "@rolldown/plugin-babel": "0.3.2"
   "@types/babel__core": "7.20.5"
