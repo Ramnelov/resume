@@ -4,9 +4,31 @@ on:
   push:
     branches:
       - main
+    paths:
+      - "frontend/**"
+      - ".github/workflows/**"
+      - ".github/actions/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".node-version"
+      - ".npmrc"
+      - "nx.json"
+      - "project.json"
   pull_request:
     branches:
       - main
+    paths:
+      - "frontend/**"
+      - ".github/workflows/**"
+      - ".github/actions/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".node-version"
+      - ".npmrc"
+      - "nx.json"
+      - "project.json"
 
 permissions:
   contents: read
