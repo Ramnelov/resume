@@ -2,7 +2,7 @@
   "name": "resume",
   "private": true,
   "scripts": {
-    "check": "nx run-many -t format:check typecheck lint  build --outputStyle=static",
+    "check": "nx run-many -t format:check typecheck lint build --outputStyle=static",
     "prepare": "husky"
   },
   "devDependencies": {
