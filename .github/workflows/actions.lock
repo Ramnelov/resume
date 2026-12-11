@@ -6,7 +6,7 @@ workflows:
     '.github/workflows/ci-cd-pipline.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v6'
-        - 'pnpm/action-setup@v4'
+        - 'pnpm/action-setup@v6'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -18,8 +18,8 @@ dependencies:
         commit: 'sha1-249970729cb0ef3589644e2896645e5dc5ba9c38'
         owner_id: 44036562
         repo_id: 189476904
-    'pnpm/action-setup@v4':
-        ref: 'v4'
-        commit: 'sha1-b906affcce14559ad1aafd4ab0e942779e9f58b1'
+    'pnpm/action-setup@v6':
+        ref: 'v6'
+        commit: 'sha1-73e46992e05b19abd31f2f3c20e0e7370d762115'
         owner_id: 21320719
         repo_id: 262289747
