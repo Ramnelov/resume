@@ -1,6 +1,6 @@
 # Felix Ramnelöv
 
-Software Engineer at Axis Communications with an M.Sc. in Computer Science and Engineering from Linköping University, specializing in Artificial Intelligence and Machine Learning.
+Software Engineer at Axis Communications
 
 [GitHub](https://github.com/Ramnelov) · [LinkedIn](https://linkedin.com/in/felixramnelöv) · [Email](mailto:felix@ramnelov.com)
 
@@ -30,4 +30,4 @@ A project to experiment with web development.
 
 2021 — 2026
 
-Specialization: AI and Machine Learning
+Specialized in AI and Machine Learning
