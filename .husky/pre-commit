@@ -1,2 +1,1 @@
-pn format:check
-pn lint
+pn nx run-many -t format:check lint --outputStyle=static
