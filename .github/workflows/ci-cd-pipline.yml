@@ -71,6 +71,13 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Upload build
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: frontend-build
+          path: frontend/.cloudflare/output/v1
+          if-no-files-found: error
+
   deploy-frontend:
     name: Deploy frontend
     runs-on: ubuntu-latest
@@ -87,8 +94,14 @@ jobs:
 
       - uses: $/.github/actions/pnpm-install
 
+      - name: Download build artifact
+        uses: actions/download-artifact@v6.0.0
+        with:
+          name: frontend-build
+          path: frontend/.cloudflare/output/v1
+
       - name: Deploy to Cloudflare
-        run: pnpm cf deploy
+        run: pnpm cf deploy --prebuilt
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
