@@ -1,13 +1,134 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
+
+/* ========================================
+   THEME
+======================================== */
+
+:root {
+  color-scheme: light;
+
+  --bg: #faf9f6;
+  --text: #242424;
+  --muted: #777;
+  --subtle: #999;
+  --border: #e8e6e1;
+  --accent: #6754d8;
+  --accent-hover: #4430b5;
+  --code-bg: #f3f2ef;
+  --selection: #ded8ff;
+}
+
+/* Follow system preference */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    color-scheme: dark;
+
+    --bg: #151515;
+    --text: #eeeeee;
+    --muted: #a0a0a0;
+    --subtle: #777;
+    --border: #303030;
+    --accent: #a99aff;
+    --accent-hover: #c1b6ff;
+    --code-bg: #222222;
+    --selection: #51458a;
+  }
+}
+
+/* Manual light theme */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #faf9f6;
+  --text: #242424;
+  --muted: #777;
+  --subtle: #999;
+  --border: #e8e6e1;
+  --accent: #6754d8;
+  --accent-hover: #4430b5;
+  --code-bg: #f3f2ef;
+  --selection: #ded8ff;
+}
+
+/* Manual dark theme */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #151515;
+  --text: #eeeeee;
+  --muted: #a0a0a0;
+  --subtle: #777;
+  --border: #303030;
+  --accent: #a99aff;
+  --accent-hover: #c1b6ff;
+  --code-bg: #222222;
+  --selection: #51458a;
+}
+
+/* ========================================
+   GLOBAL
+======================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ========================================
+   RESUME LAYOUT
+======================================== */
+
 .resume {
-  width: min(100% - 48px, 900px);
-  margin: 0 auto;
+  width: min(900px, calc(100% - 48px));
+  margin-inline: auto;
   padding: 100px 0 48px;
-  color: #242424;
   font-size: 16px;
   line-height: 1.75;
 }
 
-/* Header */
+/* ========================================
+   HEADINGS
+======================================== */
 
 .resume h1 {
   margin: 0;
@@ -17,34 +138,10 @@
   line-height: 1.05;
 }
 
-.resume > p:first-of-type {
-  margin-top: 20px;
-  font-size: 1.35rem;
-  font-weight: 500;
-  letter-spacing: -0.025em;
-}
-
-.resume > p:nth-of-type(2) {
-  color: #777;
-  margin-top: 4px;
-}
-
-.resume a {
-  color: #6754d8;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.resume a:hover {
-  color: #4430b5;
-}
-
-/* Sections */
-
 .resume h2 {
   margin: 76px 0 28px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #e8e6e1;
+  border-bottom: 1px solid var(--border);
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -59,79 +156,148 @@
   line-height: 1.3;
 }
 
-.resume h3 + p {
-  margin-top: 4px;
+/* ========================================
+   CONTENT
+======================================== */
+
+.resume p,
+.resume li {
+  color: var(--muted);
 }
 
 .resume p {
   margin: 12px 0;
-  color: #555;
 }
 
-/* Experience and education details */
+/* Introduction */
 
-.resume h3 + p strong {
-  color: #242424;
-  font-weight: 600;
+.resume > p:first-of-type {
+  margin-top: 20px;
+  color: var(--text);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+/* Entry descriptions */
+
+.resume h3 + p {
+  margin-top: 4px;
 }
 
 .resume h3 + p + p {
   margin-top: 4px;
-  color: #888;
+  color: var(--subtle);
   font-size: 0.9rem;
 }
 
-/* Lists */
+.resume strong {
+  color: var(--text);
+  font-weight: 600;
+}
 
-.resume ul {
+/* ========================================
+   LINKS
+======================================== */
+
+.resume a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.resume a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.resume a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ========================================
+   LISTS
+======================================== */
+
+.resume ul,
+.resume ol {
   margin: 16px 0;
-  padding-left: 20px;
+  padding-left: 24px;
 }
 
 .resume li {
-  padding-left: 6px;
   margin: 8px 0;
-  color: #555;
+  padding-left: 4px;
 }
 
 .resume li::marker {
-  color: #aaa;
+  color: var(--subtle);
 }
 
-/* Project technology tags and inline code */
+.resume li > p {
+  margin: 4px 0;
+}
+
+/* ========================================
+   CODE
+======================================== */
 
 .resume code {
-  display: inline-block;
-  margin: 4px 4px 4px 0;
-  padding: 3px 9px;
-  border: 1px solid #e8e6e1;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
   border-radius: 5px;
-  background: #f3f2ef;
-  color: #555;
+  background: var(--code-bg);
+  color: var(--muted);
   font-family: inherit;
-  font-size: 0.8rem;
+  font-size: 0.85em;
 }
 
-/* Dividers */
+.resume pre {
+  overflow-x: auto;
+  margin: 24px 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-bg);
+}
+
+.resume pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* ========================================
+   BLOCKQUOTES & DIVIDERS
+======================================== */
+
+.resume blockquote {
+  margin: 24px 0;
+  padding-left: 20px;
+  border-left: 3px solid var(--border);
+  color: var(--muted);
+}
+
+.resume blockquote p {
+  margin: 8px 0;
+}
 
 .resume hr {
   margin: 56px 0;
   border: 0;
-  border-top: 1px solid #e8e6e1;
+  border-top: 1px solid var(--border);
 }
 
-/* Footer */
-
-.resume hr:last-of-type + p {
-  color: #999;
-  font-size: 0.85rem;
-}
-
-/* Responsive */
+/* ========================================
+   RESPONSIVE
+======================================== */
 
 @media (max-width: 600px) {
   .resume {
-    width: min(100% - 36px, 900px);
+    width: calc(100% - 36px);
     padding: 64px 0 32px;
     font-size: 15px;
   }
