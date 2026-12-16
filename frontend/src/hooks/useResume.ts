@@ -37,5 +37,5 @@ export default function useResume() {
     return () => controller.abort();
   }, []);
 
-  return { content, loading: content && !error, error };
+  return { content, loading: content === undefined && !error, error };
 }
