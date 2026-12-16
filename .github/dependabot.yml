@@ -48,6 +48,10 @@ updates:
           - "husky"
           - "oxfmt"
           - "oxlint"
+      tailwind:
+        patterns:
+          - "@tailwindcss/*"
+          - "tailwindcss"
 
   - package-ecosystem: github-actions
     directories:

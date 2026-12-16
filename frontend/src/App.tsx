@@ -1,17 +1,10 @@
 import "./App.css";
-import resume from "./content/resume.md?raw";
-import ThemeFavicon from "./components/ThemeFavicon";
-import MarkdownRenderer from "./components/MarkdownRenderer";
+import Resume from "./components/Resume";
 
-function App() {
+export default function App() {
   return (
-    <>
-      <ThemeFavicon />
-      <main className="resume">
-        <MarkdownRenderer content={resume} />
-      </main>
-    </>
+    <main className="resume">
+      <Resume />
+    </main>
   );
 }
-
-export default App;

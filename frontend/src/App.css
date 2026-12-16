@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
 
 /* ========================================
    THEME
@@ -12,13 +13,11 @@
   --muted: #777;
   --subtle: #999;
   --border: #e8e6e1;
-  --accent: #6754d8;
-  --accent-hover: #4430b5;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
   --code-bg: #f3f2ef;
-  --selection: #ded8ff;
+  --selection: #dbeafe;
 }
-
-/* Follow system preference */
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-theme="dark"]) {
@@ -29,14 +28,12 @@
     --muted: #a0a0a0;
     --subtle: #777;
     --border: #303030;
-    --accent: #a99aff;
-    --accent-hover: #c1b6ff;
+    --accent: #60a5fa;
+    --accent-hover: #93c5fd;
     --code-bg: #222222;
-    --selection: #51458a;
+    --selection: #1e3a5f;
   }
 }
-
-/* Manual light theme */
 
 :root[data-theme="light"] {
   color-scheme: light;
@@ -46,13 +43,11 @@
   --muted: #777;
   --subtle: #999;
   --border: #e8e6e1;
-  --accent: #6754d8;
-  --accent-hover: #4430b5;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
   --code-bg: #f3f2ef;
-  --selection: #ded8ff;
+  --selection: #dbeafe;
 }
-
-/* Manual dark theme */
 
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -62,10 +57,10 @@
   --muted: #a0a0a0;
   --subtle: #777;
   --border: #303030;
-  --accent: #a99aff;
-  --accent-hover: #c1b6ff;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
   --code-bg: #222222;
-  --selection: #51458a;
+  --selection: #1e3a5f;
 }
 
 /* ========================================
@@ -115,19 +110,112 @@ textarea {
 }
 
 /* ========================================
-   RESUME LAYOUT
+   APP LAYOUT
 ======================================== */
 
 .resume {
-  width: min(900px, calc(100% - 48px));
+  width: calc(100% - 2.25rem);
+  max-width: 900px;
+  min-height: 100vh;
   margin-inline: auto;
-  padding: 100px 0 48px;
-  font-size: 16px;
+  padding-block: 4rem;
+  font-size: 1rem;
   line-height: 1.75;
 }
 
+@media (min-width: 640px) {
+  .resume {
+    width: calc(100% - 3rem);
+    padding-block: 6rem;
+  }
+}
+
 /* ========================================
-   HEADINGS
+   LOADING & ERROR
+======================================== */
+
+.resume-status {
+  display: flex;
+  min-height: 60vh;
+  align-items: center;
+  justify-content: center;
+}
+
+.resume-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: resume-spin 0.8s linear infinite;
+}
+
+@keyframes resume-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-spinner {
+    animation: none;
+  }
+}
+
+.resume-error {
+  display: flex;
+  min-height: 60vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.resume-error-icon {
+  display: flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(248 113 113 / 50%);
+  border-radius: 50%;
+  color: #f87171;
+  font-size: 1.125rem;
+}
+
+.resume-error-message {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.resume-reload {
+  margin-top: 4px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.resume-reload:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.resume-reload:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   RESUME HEADINGS
 ======================================== */
 
 .resume h1 {
@@ -169,8 +257,6 @@ textarea {
   margin: 12px 0;
 }
 
-/* Introduction */
-
 .resume > p:first-of-type {
   margin-top: 20px;
   color: var(--text);
@@ -178,8 +264,6 @@ textarea {
   font-weight: 500;
   letter-spacing: -0.025em;
 }
-
-/* Entry descriptions */
 
 .resume h3 + p {
   margin-top: 4px;
@@ -296,12 +380,6 @@ textarea {
 ======================================== */
 
 @media (max-width: 600px) {
-  .resume {
-    width: calc(100% - 36px);
-    padding: 64px 0 32px;
-    font-size: 15px;
-  }
-
   .resume h2 {
     margin-top: 56px;
   }
