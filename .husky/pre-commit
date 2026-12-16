@@ -1,1 +1,1 @@
-pn nx run-many -t format:check lint --outputStyle=static
+pn nx run-many -t format:check lint --outputStyle=tui --tuiAutoExit
