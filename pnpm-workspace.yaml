@@ -9,7 +9,7 @@ overrides:
   "minimatch@<=11.0.9": "11.0.10"
 
 catalog:
-  "@babel/core": "8.1.5"
+  "@babel/core": "8.1.8"
   "@cloudflare/vite-plugin": "2.0.3"
   "@rolldown/plugin-babel": "0.3.2"
   "@types/babel__core": "7.20.5"
