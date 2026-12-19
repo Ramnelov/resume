@@ -2,7 +2,7 @@
   "name": "resume",
   "private": true,
   "scripts": {
-    "check": "nx run-many -t format:check typecheck lint build",
+    "check": "nx run-many -t format:check typecheck lint build test",
     "prepare": "husky"
   },
   "devDependencies": {
