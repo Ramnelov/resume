@@ -1,32 +1,28 @@
 import { renderHook, waitFor } from "@testing-library/react";
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import useResume from "./useResume";
+import { describe, it, expect, vi, beforeEach } from "vitest";
+
+import { useResume } from "./useResume";
 
 describe("useResume", () => {
   beforeEach(() => {
     vi.stubGlobal("fetch", vi.fn());
   });
 
-  afterEach(() => {
-    vi.unstubAllGlobals();
-    vi.restoreAllMocks();
-  });
-
-  it("starts in a loading state", () => {
+  it("should start in a loading state", () => {
     vi.mocked(fetch).mockReturnValue(new Promise(() => {}));
 
     const { result } = renderHook(() => useResume());
 
     expect(result.current).toEqual({
-      content: undefined,
+      content: null,
       loading: true,
-      error: false,
+      error: null,
     });
 
     expect(fetch).toHaveBeenCalledOnce();
   });
 
-  it("fetches and returns resume content", async () => {
+  it("should fetch and return resume content", async () => {
     const content = "# My Resume";
 
     vi.mocked(fetch).mockResolvedValue({
@@ -42,10 +38,10 @@ describe("useResume", () => {
 
     expect(fetch).toHaveBeenCalledOnce();
     expect(result.current.loading).toBe(false);
-    expect(result.current.error).toBe(false);
+    expect(result.current.error).toBeNull();
   });
 
-  it("handles failed requests", async () => {
+  it("should handle failed requests", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
 
     vi.mocked(fetch).mockResolvedValue({
@@ -56,15 +52,15 @@ describe("useResume", () => {
     const { result } = renderHook(() => useResume());
 
     await waitFor(() => {
-      expect(result.current.error).toBe(true);
+      expect(result.current.error).toBe("Failed to fetch resume");
     });
 
     expect(fetch).toHaveBeenCalledOnce();
     expect(result.current.loading).toBe(false);
-    expect(result.current.content).toBeUndefined();
+    expect(result.current.content).toBeNull();
   });
 
-  it("handles empty resume content", async () => {
+  it("should handle empty resume content", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
 
     vi.mocked(fetch).mockResolvedValue({
@@ -75,14 +71,14 @@ describe("useResume", () => {
     const { result } = renderHook(() => useResume());
 
     await waitFor(() => {
-      expect(result.current.error).toBe(true);
+      expect(result.current.error).toBe("Resume content is empty");
     });
 
     expect(result.current.loading).toBe(false);
-    expect(result.current.content).toBeUndefined();
+    expect(result.current.content).toBeNull();
   });
 
-  it("aborts the request when unmounted", () => {
+  it("should abort the request when unmounted", () => {
     const abortSpy = vi.spyOn(AbortController.prototype, "abort");
 
     vi.mocked(fetch).mockReturnValue(new Promise(() => {}));

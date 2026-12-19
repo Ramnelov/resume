@@ -1,10 +1,17 @@
 import "./App.css";
-import Resume from "./components/Resume";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 
-export default function App() {
+import { Home } from "./pages/Home";
+import { Admin } from "./pages/Admin";
+
+export function App() {
   return (
-    <main className="resume">
-      <Resume />
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/admin" element={<Admin />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   );
 }

@@ -1,31 +1,32 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 
-import Resume from "./Resume";
-import useResume from "../hooks/useResume";
+import { Resume } from "./Resume";
+import { useResume } from "../hooks/useResume";
 
-vi.mock("../hooks/useResume");
+vi.mock("../hooks/useResume", () => ({
+  useResume: vi.fn(),
+}));
 
 describe("Resume", () => {
-  it("renders resume content successfully", () => {
+  it("should render resume content successfully", () => {
     vi.mocked(useResume).mockReturnValue({
       content: "# My Test Resume\n\nSoftware Engineer",
       loading: false,
-      error: false,
+      error: null,
     });
 
     render(<Resume />);
 
     expect(screen.getByRole("heading", { name: "My Test Resume" })).toBeInTheDocument();
-
     expect(screen.getByText("Software Engineer")).toBeInTheDocument();
   });
 
-  it("displays a loading spinner while loading", () => {
+  it("should display a loading spinner while loading", () => {
     vi.mocked(useResume).mockReturnValue({
-      content: undefined,
+      content: null,
       loading: true,
-      error: false,
+      error: null,
     });
 
     render(<Resume />);
@@ -34,19 +35,17 @@ describe("Resume", () => {
     expect(screen.queryByText("Unable to load resume.")).not.toBeInTheDocument();
   });
 
-  it("displays an error message when loading fails", () => {
+  it("should display an error message when loading fails", () => {
     vi.mocked(useResume).mockReturnValue({
-      content: undefined,
+      content: null,
       loading: false,
-      error: true,
+      error: "Failed to fetch resume",
     });
 
     render(<Resume />);
 
     expect(screen.getByText("Unable to load resume.")).toBeInTheDocument();
-
     expect(screen.getByRole("button", { name: "Reload page" })).toBeInTheDocument();
-
     expect(screen.queryByText("Software Engineer")).not.toBeInTheDocument();
   });
 });

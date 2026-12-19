@@ -2,9 +2,18 @@ import { useEffect, useState } from "react";
 
 const RESUME_URL = import.meta.env.VITE_RESUME_URL;
 
-export default function useResume() {
-  const [content, setContent] = useState<string>();
-  const [error, setError] = useState(false);
+interface ResumeState {
+  content: string | null;
+  loading: boolean;
+  error: string | null;
+}
+
+export function useResume() {
+  const [state, setState] = useState<ResumeState>({
+    content: null,
+    loading: true,
+    error: null,
+  });
 
   useEffect(() => {
     const controller = new AbortController();
@@ -20,22 +29,33 @@ export default function useResume() {
         }
 
         const text = await response.text();
+
         if (!text.trim()) {
           throw new Error("Resume content is empty");
         }
 
-        setContent(text);
+        setState({
+          content: text,
+          loading: false,
+          error: null,
+        });
       } catch (error) {
         if (!controller.signal.aborted) {
           console.error(error);
-          setError(true);
+
+          setState({
+            content: null,
+            loading: false,
+            error: error instanceof Error ? error.message : "Failed to fetch resume",
+          });
         }
       }
     }
 
     fetchResume();
+
     return () => controller.abort();
   }, []);
 
-  return { content, loading: content === undefined && !error, error };
+  return state;
 }
