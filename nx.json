@@ -18,6 +18,9 @@
     "format:check": {
       "cache": true
     },
+    "test": {
+      "cache": true
+    },
     "build": {
       "dependsOn": ["^build"],
       "cache": true,
