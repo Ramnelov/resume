@@ -189,6 +189,9 @@ catalogs:
     '@cloudflare/vite-plugin':
       specifier: 2.2.0
       version: 2.2.0
+    '@hono/zod-validator':
+      specifier: 0.9.1
+      version: 0.9.1
     '@rolldown/plugin-babel':
       specifier: 0.3.2
       version: 0.3.2
@@ -225,6 +228,9 @@ catalogs:
     cf:
       specifier: 1.2.0
       version: 1.2.0
+    hono:
+      specifier: 5.0.3
+      version: 5.0.3
     husky:
       specifier: 9.1.7
       version: 9.1.7
@@ -264,6 +270,9 @@ catalogs:
     vitest:
       specifier: 5.1.2
       version: 5.1.2
+    zod:
+      specifier: 4.6.7
+      version: 4.6.7
 
 overrides:
   minimatch@<=11.0.9: 11.0.10
@@ -293,6 +302,28 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
+
+  backend:
+    dependencies:
+      '@hono/zod-validator':
+        specifier: 'catalog:'
+        version: 0.9.1(hono@5.0.3)(zod@4.6.7)
+      hono:
+        specifier: 'catalog:'
+        version: 5.0.3
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@cloudflare/vite-plugin':
+        specifier: ^2.2.0
+        version: 2.2.0(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.0))(workerd@1.20261216.1)
+      cf:
+        specifier: ^1.2.0
+        version: 1.2.0(@types/node@26.6.12)
+      vite:
+        specifier: ^8.4.4
+        version: 8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.0)
 
   frontend:
     dependencies:
@@ -333,9 +364,6 @@ importers:
       '@types/babel__core':
         specifier: 'catalog:'
         version: 7.20.5
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.12
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.4
@@ -540,6 +568,12 @@ packages:
     peerDependenciesMeta:
       '@noble/hashes':
         optional: true
+
+  '@hono/zod-validator@0.9.1':
+    resolution: {integrity: sha512-iiv6w0qrIc0arfvCtUqBWsvl4fXjzaTcQcCJTTtCnkawF9HHGE+KjEl0ox3gQJ6rKZEgE3mLExlQCF72M+mNuw==}
+    peerDependencies:
+      hono: '>=4.11.2'
+      zod: ^3.25.0 || ^4.0.0
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1712,6 +1746,10 @@ packages:
   hast-util-whitespace@3.0.0:
     resolution: {integrity: sha512-88JUN06ipLwsnv+dVn+OIYOvAuvBMy/Qoi6O7mQHxdPXpjy+Cd6xRkWwux7DKO+4sYILtLBRIKgsdpS2gQc7qw==}
 
+  hono@5.0.3:
+    resolution: {integrity: sha512-2xMH6gh8+aX9cAOtx+IflNZIwEHP5tvs7ENACWW07kyAIAdSqKl3XkfcTvZLfIgmAuPvhOSVcCW6toMOMpHANw==}
+    engines: {node: '>=22.12.0'}
+
   html-encoding-sniffer@7.0.0:
     resolution: {integrity: sha512-UikN5yr7xsCDAq87Or5or0PAlD3HJJOKVzM05az588WnpDJ4Ux7a2A53Qi6gofGg2/EtvF/H4hCi/TXfCW4Y6w==}
     engines: {node: ^22.13.0 || >=24.0.0}
@@ -2574,6 +2612,9 @@ packages:
   zod@4.6.6:
     resolution: {integrity: sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA==}
 
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
+
   zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
 
@@ -2779,6 +2820,11 @@ snapshots:
       tslib: 2.9.1
 
   '@exodus/bytes@1.16.0': {}
+
+  '@hono/zod-validator@0.9.1(hono@5.0.3)(zod@4.6.7)':
+    dependencies:
+      hono: 5.0.3
+      zod: 4.6.7
 
   '@img/colour@1.1.0': {}
 
@@ -3623,6 +3669,8 @@ snapshots:
   hast-util-whitespace@3.0.0:
     dependencies:
       '@types/hast': 3.0.5
+
+  hono@5.0.3: {}
 
   html-encoding-sniffer@7.0.0:
     dependencies:
@@ -4675,5 +4723,7 @@ snapshots:
       youch-core: 0.3.3
 
   zod@4.6.6: {}
+
+  zod@4.6.7: {}
 
   zwitch@2.0.4: {}

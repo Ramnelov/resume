@@ -6,6 +6,16 @@ export default {
     compatibilityDate: "2026-12-08",
     observability: {
       enabled: true,
+      logs: {
+        enabled: true,
+      },
+      traces: {
+        enabled: true,
+        headSamplingRate: 0.05,
+      },
+      issues: {
+        enabled: true,
+      },
     },
     assets: {
       notFoundHandling: "single-page-application",

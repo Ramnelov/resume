@@ -13,8 +13,7 @@
     "lint:fix": "oxlint --fix",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
-    "deploy": "cf deploy",
-    "dev": "cf dev"
+    "deploy": "cf deploy"
   },
   "dependencies": {
     "react": "catalog:",
@@ -31,7 +30,6 @@
     "@testing-library/react": "catalog:",
     "@testing-library/user-event": "catalog:",
     "@types/babel__core": "catalog:",
-    "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
