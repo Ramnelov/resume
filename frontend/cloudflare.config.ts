@@ -6,9 +6,6 @@ export default {
     compatibilityDate: "2026-12-08",
     observability: {
       enabled: true,
-      issues: {
-        enabled: true,
-      },
     },
     assets: {
       notFoundHandling: "single-page-application",
