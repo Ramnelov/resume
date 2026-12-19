@@ -13,6 +13,6 @@ export default {
     assets: {
       notFoundHandling: "single-page-application",
     },
-    domains: ["ramnelov.com"],
+    domains: ["ramnelov.com", "www.ramnelov.com"],
   },
 } satisfies CloudflareConfig;
