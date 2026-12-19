@@ -10,7 +10,7 @@ overrides:
 
 catalog:
   "@babel/core": "8.1.8"
-  "@cloudflare/vite-plugin": "2.0.3"
+  "@cloudflare/vite-plugin": "2.2.0"
   "@rolldown/plugin-babel": "0.3.2"
   "@tailwindcss/vite": "4.3.5"
   "@testing-library/jest-dom": "8.0.0"
@@ -22,7 +22,7 @@ catalog:
   "@types/react-dom": "19.3.0"
   "@vitejs/plugin-react": "6.3.1"
   "babel-plugin-react-compiler": "1.0.0"
-  "cf": "1.1.0"
+  "cf": "1.2.0"
   "husky": "9.1.7"
   "jsdom": "31.3.0"
   "nx": "24.1.1"
