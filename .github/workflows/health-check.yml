@@ -17,4 +17,4 @@ jobs:
 
       - run: node scripts/health-check.ts
         env:
-          HEALTH_CHECK_URL: ${{ secrets.FRONTEND_URL }}
+          HEALTH_CHECK_URL: ${{ vars.FRONTEND_URL }}
