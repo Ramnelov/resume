@@ -1,6 +1,17 @@
 {
   "name": "resume",
   "targets": {
+    "actionlint": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "{workspaceRoot}/.github/actions/*/action.yml",
+        "{workspaceRoot}/.github/workflows/*.yml"
+      ],
+      "options": {
+        "command": "actionlint"
+      }
+    },
     "actions-lock": {
       "executor": "nx:run-commands",
       "cache": true,

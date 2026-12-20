@@ -56,27 +56,27 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
-    build-backend:
-      name: Build backend
-      runs-on: ubuntu-latest
-      defaults:
-        run:
-          working-directory: backend
+  build-backend:
+    name: Build backend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
 
-      steps:
-        - uses: actions/checkout@v7.0.1
+    steps:
+      - uses: actions/checkout@v7.0.1
 
-        - uses: $/.github/actions/pnpm-install
+      - uses: $/.github/actions/pnpm-install
 
-        - name: Build
-          run: pnpm build
+      - name: Build
+        run: pnpm build
 
-        - name: Upload build
-          uses: actions/upload-artifact@v7.0.2
-          with:
-            name: backend-build
-            path: backend/.cloudflare/output/v1
-            if-no-files-found: error
+      - name: Upload build
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: backend-build
+          path: backend/.cloudflare/output/v1
+          if-no-files-found: error
 
   deploy-backend:
     name: Deploy backend
