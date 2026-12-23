@@ -14,7 +14,7 @@ catalog:
   "@babel/core": "8.1.9"
   "@cloudflare/vite-plugin": "2.2.0"
   "@hono/node-server": "2.1.13"
-  "@hono/zod-validator": "0.9.1"
+  "@hono/zod-validator": "0.9.2"
   "@rolldown/plugin-babel": "0.3.2"
   "@tailwindcss/vite": "4.3.5"
   "@testing-library/jest-dom": "8.0.0"
