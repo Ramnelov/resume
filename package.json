@@ -1,6 +1,7 @@
 {
   "name": "resume",
   "private": true,
+  "type": "module",
   "scripts": {
     "check": "nx run-many -t format:check typecheck lint build test",
     "prepare": "husky"
