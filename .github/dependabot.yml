@@ -50,6 +50,10 @@ updates:
         patterns:
           - "@tailwindcss/*"
           - "tailwindcss"
+      hono:
+        patterns:
+          - "hono"
+          - "@hono/*"
 
   - package-ecosystem: github-actions
     directories:
