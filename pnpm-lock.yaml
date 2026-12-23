@@ -229,8 +229,8 @@ catalogs:
       specifier: 1.2.0
       version: 1.2.0
     hono:
-      specifier: 5.0.3
-      version: 5.0.3
+      specifier: 5.0.5
+      version: 5.0.5
     husky:
       specifier: 9.1.7
       version: 9.1.7
@@ -307,10 +307,10 @@ importers:
     dependencies:
       '@hono/zod-validator':
         specifier: 'catalog:'
-        version: 0.9.1(hono@5.0.3)(zod@4.6.7)
+        version: 0.9.1(hono@5.0.5)(zod@4.6.7)
       hono:
         specifier: 'catalog:'
-        version: 5.0.3
+        version: 5.0.5
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -1746,8 +1746,8 @@ packages:
   hast-util-whitespace@3.0.0:
     resolution: {integrity: sha512-88JUN06ipLwsnv+dVn+OIYOvAuvBMy/Qoi6O7mQHxdPXpjy+Cd6xRkWwux7DKO+4sYILtLBRIKgsdpS2gQc7qw==}
 
-  hono@5.0.3:
-    resolution: {integrity: sha512-2xMH6gh8+aX9cAOtx+IflNZIwEHP5tvs7ENACWW07kyAIAdSqKl3XkfcTvZLfIgmAuPvhOSVcCW6toMOMpHANw==}
+  hono@5.0.5:
+    resolution: {integrity: sha512-mvf36xYOsOlniL5LK7y1wyFKoF3YjoMDn82/IXNgTsYy9XXkpgr3/sfasrgo+ezNMwFjdS9uTOIjiHvtSztumw==}
     engines: {node: '>=22.12.0'}
 
   html-encoding-sniffer@7.0.0:
@@ -2821,9 +2821,9 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
-  '@hono/zod-validator@0.9.1(hono@5.0.3)(zod@4.6.7)':
+  '@hono/zod-validator@0.9.1(hono@5.0.5)(zod@4.6.7)':
     dependencies:
-      hono: 5.0.3
+      hono: 5.0.5
       zod: 4.6.7
 
   '@img/colour@1.1.0': {}
@@ -3670,7 +3670,7 @@ snapshots:
     dependencies:
       '@types/hast': 3.0.5
 
-  hono@5.0.3: {}
+  hono@5.0.5: {}
 
   html-encoding-sniffer@7.0.0:
     dependencies:

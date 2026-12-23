@@ -27,7 +27,7 @@ catalog:
   "@vitejs/plugin-react": "6.3.1"
   "babel-plugin-react-compiler": "1.0.0"
   "cf": "1.2.0"
-  "hono": "5.0.3"
+  "hono": "5.0.5"
   "husky": "9.1.7"
   "jsdom": "31.3.0"
   "nx": "24.1.1"
