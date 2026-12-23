@@ -11,7 +11,6 @@ app.get("/", (c) => {
 
   return c.json({
     email: user.email,
-    name: user.name,
   });
 });
 
