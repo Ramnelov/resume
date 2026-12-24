@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
-const RESUME_URL = import.meta.env.VITE_RESUME_URL;
+const FILES_URL = import.meta.env.VITE_FILES_URL;
+const RESUME_FILE = import.meta.env.VITE_RESUME_FILE;
 
 interface ResumeState {
   content: string | null;
@@ -20,7 +21,7 @@ export function useResume() {
 
     async function fetchResume() {
       try {
-        const response = await fetch(RESUME_URL, {
+        const response = await fetch(`${FILES_URL}/${RESUME_FILE}`, {
           signal: controller.signal,
         });
 

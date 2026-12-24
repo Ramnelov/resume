@@ -1,14 +1,11 @@
 import type { MiddlewareHandler } from "hono";
 import { Variables } from "../types/hono";
-
-export type AuthUser = {
-  email?: string;
-};
+import { AuthUser } from "../types/auth";
 
 export const auth: MiddlewareHandler<{ Variables: Variables }> = async (c, next) => {
   let identity: AuthUser | undefined;
 
-  if (import.meta.env?.DEV) {
+  if (import.meta.env.DEV) {
     identity = {
       email: "test@example.com",
     };

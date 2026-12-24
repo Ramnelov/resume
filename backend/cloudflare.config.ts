@@ -1,4 +1,4 @@
-import type { CloudflareConfig } from "cf/config";
+import { type CloudflareConfig, bindings } from "cf/config";
 
 export default {
   worker: {
@@ -19,5 +19,8 @@ export default {
     },
     entrypoint: "./src/index.ts",
     domains: ["api.ramnelov.com"],
+    env: {
+      BUCKET: bindings.r2({ name: "ramnelov-files" }),
+    },
   },
 } satisfies CloudflareConfig;

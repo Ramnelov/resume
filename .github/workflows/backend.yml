@@ -62,6 +62,8 @@ jobs:
     defaults:
       run:
         working-directory: backend
+    env:
+      VITE_RESUME_FILE: ${{ vars.RESUME_FILE }}
 
     steps:
       - uses: actions/checkout@v7.0.1

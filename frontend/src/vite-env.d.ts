@@ -1,7 +1,6 @@
-interface ImportMetaEnv {
-  readonly VITE_RESUME_URL: string;
-}
+/// <reference types="vite/client" />
 
-interface ImportMeta {
-  readonly env: ImportMetaEnv;
+interface ImportMetaEnv {
+  readonly VITE_FILES_URL: string;
+  readonly VITE_RESUME_FILE: string;
 }

@@ -1,10 +1,17 @@
 import { Hono } from "hono";
 import { auth } from "./middlewares/auth";
 import { Variables } from "./types/hono";
+import resume from "./routes/resume";
 
 const app = new Hono<{ Variables: Variables }>();
 
 app.use("/*", auth);
+
+app.onError((err, c) => {
+  console.error("Request failed:", err);
+
+  return c.json({ error: "Internal server error" }, 500);
+});
 
 app.get("/", (c) => {
   const user = c.get("user");
@@ -13,5 +20,7 @@ app.get("/", (c) => {
     email: user.email,
   });
 });
+
+app.route("/resume", resume);
 
 export default app;
