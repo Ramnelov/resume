@@ -110,6 +110,16 @@ jobs:
           name: backend-build
           path: backend/.cloudflare/output/v1
 
+      - name: Set cache purge token
+        run: pnpm cf workers secrets update CLOUDFLARE_CACHE_PURGE_TOKEN \
+          --worker backend \
+          --type secret_text \
+          --text "$CLOUDFLARE_CACHE_PURGE_TOKEN"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_CACHE_PURGE_TOKEN: ${{ secrets.CLOUDFLARE_CACHE_PURGE_TOKEN }}
+
       - name: Deploy to Cloudflare
         run: pnpm cf deploy --prebuilt
         env:
