@@ -18,6 +18,7 @@ updates:
           - "react"
           - "react-dom"
           - "react-markdown"
+          - "react-router"
           - "@types/react"
           - "@types/react-dom"
       vite:
@@ -46,14 +47,27 @@ updates:
           - "husky"
           - "oxfmt"
           - "oxlint"
-      tailwind:
-        patterns:
-          - "@tailwindcss/*"
-          - "tailwindcss"
       hono:
         patterns:
           - "hono"
           - "@hono/*"
+          - "zod"
+      testing:
+        patterns:
+          - "@testing-library/*"
+          - "jsdom"
+          - "vitest"
+      ui:
+        patterns:
+          - "@tailwindcss/*"
+          - "tailwindcss"
+          - "@base-ui/*"
+          - "@fontsource-variable/*"
+          - "class-variance-authority"
+          - "cn"
+          - "lucide-react"
+          - "shadcn"
+          - "tw-animate-css"
 
   - package-ecosystem: github-actions
     directories:
