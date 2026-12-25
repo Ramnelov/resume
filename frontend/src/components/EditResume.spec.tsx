@@ -36,6 +36,9 @@ describe("EditResume", () => {
 
     expect(screen.getByRole("status", { name: "Loading resume" })).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: "Resume Markdown content" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Preview draft" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Reset draft" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Update resume" })).toBeDisabled();
   });
 
   it("should display an error message when loading fails", () => {

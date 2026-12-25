@@ -17,10 +17,12 @@ import {
 
 function EditResumeHeader({
   onPreview,
+  previewDisabled,
   onReset,
   resetDisabled,
 }: {
   onPreview?: () => void;
+  previewDisabled?: boolean;
   onReset?: () => void;
   resetDisabled?: boolean;
 }) {
@@ -43,6 +45,7 @@ function EditResumeHeader({
               type="button"
               variant="outline"
               className="edit-resume-preview-trigger"
+              disabled={previewDisabled}
               onClick={onPreview}
             >
               <Eye aria-hidden="true" />
@@ -81,10 +84,22 @@ export function EditResume() {
     }
   }
 
+  function handleReset() {
+    if (content !== null) {
+      setDraft(content);
+    }
+    setSaved(false);
+  }
+
   if (loading) {
     return (
       <main className="resume edit-resume">
-        <EditResumeHeader />
+        <EditResumeHeader
+          onPreview={() => setPreviewOpen(true)}
+          previewDisabled
+          onReset={handleReset}
+          resetDisabled
+        />
         <section className="edit-resume-editor" aria-label="Resume editor">
           <div className="edit-resume-toolbar">
             <label htmlFor="resume-markdown" className="edit-resume-label">
@@ -108,6 +123,12 @@ export function EditResume() {
             </div>
           </div>
         </section>
+        <footer className="edit-resume-actions">
+          <Button disabled>
+            <Save aria-hidden="true" />
+            Update resume
+          </Button>
+        </footer>
       </main>
     );
   }
@@ -129,10 +150,7 @@ export function EditResume() {
     <main className="resume edit-resume">
       <EditResumeHeader
         onPreview={() => setPreviewOpen(true)}
-        onReset={() => {
-          setDraft(content);
-          setSaved(false);
-        }}
+        onReset={handleReset}
         resetDisabled={!hasChanges}
       />
 
