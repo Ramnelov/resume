@@ -1,6 +1,6 @@
 import ReactMarkdown from "react-markdown";
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, CircleAlert, Eye, RotateCcw, Save, X } from "lucide-react";
+import { CheckCircle2, CircleAlert, Eye, LoaderCircle, RotateCcw, Save, X } from "lucide-react";
 import { useEditResume } from "../hooks/useEditResume";
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "./ui/alert";
 import { Textarea } from "./ui/textarea";
@@ -231,9 +231,20 @@ export function EditResume() {
           </DialogHeader>
 
           <DialogFooter>
-            <Button disabled={saving} onClick={handleUpdate}>
-              <Save aria-hidden="true" />
-              {saving ? "Updating..." : "Confirm update"}
+            <Button
+              disabled={saving}
+              aria-label={saving ? "Saving resume" : undefined}
+              aria-busy={saving}
+              onClick={handleUpdate}
+            >
+              {saving ? (
+                <LoaderCircle className="animate-spin" aria-hidden="true" />
+              ) : (
+                <>
+                  <Save aria-hidden="true" />
+                  Confirm update
+                </>
+              )}
             </Button>
 
             <Button variant="outline" disabled={saving} onClick={() => setConfirmOpen(false)}>
