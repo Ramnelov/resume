@@ -1,6 +1,6 @@
 import { useAuth } from "../hooks/useAuth";
 
-export function Admin() {
+export function Edit() {
   const { user, loading, error } = useAuth();
 
   if (loading) return <p>Loading...</p>;
