@@ -6,6 +6,6 @@ const allowedOrigins = new Set([`https://${websiteDomain}`, `https://www.${websi
 export const corsMiddleware = cors({
   origin: (origin) => (allowedOrigins.has(origin) ? origin : undefined),
   credentials: true,
-  allowMethods: ["GET", "PUT"],
+  allowMethods: ["GET", "PUT", "OPTIONS"],
   allowHeaders: ["Content-Type"],
 });
