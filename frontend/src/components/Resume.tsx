@@ -1,4 +1,5 @@
 import ReactMarkdown from "react-markdown";
+import { CircleAlert } from "lucide-react";
 import { useResume } from "../hooks/useResume";
 import { Skeleton } from "./ui/skeleton";
 import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
@@ -15,6 +16,7 @@ function ResumeLoading() {
 function ResumeError() {
   return (
     <Alert variant="destructive" className="resume-error">
+      <CircleAlert aria-hidden="true" />
       <AlertTitle>Unable to load resume.</AlertTitle>
       <AlertDescription>
         <p className="resume-error-message">Something went wrong while fetching the resume.</p>

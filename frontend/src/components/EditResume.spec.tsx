@@ -17,6 +17,7 @@ describe("EditResume", () => {
       error: null,
       fetchResume: vi.fn(),
       updateResume: vi.fn(),
+      clearError: vi.fn(),
     });
   });
 
@@ -28,14 +29,13 @@ describe("EditResume", () => {
       error: null,
       fetchResume: vi.fn(),
       updateResume: vi.fn(),
+      clearError: vi.fn(),
     });
 
     render(<EditResume />);
 
     expect(screen.getByRole("status", { name: "Loading resume" })).toBeInTheDocument();
-    expect(
-      screen.queryByRole("textbox", { name: "Resume Markdown content" }),
-    ).not.toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Resume Markdown content" })).toBeDisabled();
   });
 
   it("should display an error message when loading fails", () => {
@@ -46,6 +46,7 @@ describe("EditResume", () => {
       error: "Failed to fetch resume",
       fetchResume: vi.fn(),
       updateResume: vi.fn(),
+      clearError: vi.fn(),
     });
 
     render(<EditResume />);
@@ -119,6 +120,7 @@ describe("EditResume", () => {
       error: null,
       fetchResume: vi.fn(),
       updateResume,
+      clearError: vi.fn(),
     });
 
     render(<EditResume />);
@@ -145,6 +147,7 @@ describe("EditResume", () => {
       error: "Failed to update resume",
       fetchResume: vi.fn(),
       updateResume: vi.fn(),
+      clearError: vi.fn(),
     });
 
     render(<EditResume />);

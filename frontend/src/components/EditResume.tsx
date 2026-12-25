@@ -1,8 +1,8 @@
 import ReactMarkdown from "react-markdown";
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, Eye, RotateCcw, Save } from "lucide-react";
+import { CheckCircle2, CircleAlert, Eye, RotateCcw, Save, X } from "lucide-react";
 import { useEditResume } from "../hooks/useEditResume";
-import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "./ui/alert";
 import { Textarea } from "./ui/textarea";
 import { Button } from "./ui/button";
 import { Skeleton } from "./ui/skeleton";
@@ -56,7 +56,7 @@ function EditResumeHeader({
 }
 
 export function EditResume() {
-  const { content, loading, saving, error, updateResume } = useEditResume();
+  const { content, loading, saving, error, updateResume, clearError } = useEditResume();
 
   const [draft, setDraft] = useState("");
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -85,9 +85,29 @@ export function EditResume() {
     return (
       <main className="resume edit-resume">
         <EditResumeHeader />
-        <div className="edit-resume-loading" role="status" aria-label="Loading resume">
-          <Skeleton className="resume-spinner" />
-        </div>
+        <section className="edit-resume-editor" aria-label="Resume editor">
+          <div className="edit-resume-toolbar">
+            <label htmlFor="resume-markdown" className="edit-resume-label">
+              Markdown
+            </label>
+          </div>
+          <div className="edit-resume-loading">
+            <Textarea
+              id="resume-markdown"
+              value=""
+              disabled
+              aria-label="Resume Markdown content"
+              className="edit-resume-textarea"
+            />
+            <div
+              className="edit-resume-loading-indicator"
+              role="status"
+              aria-label="Loading resume"
+            >
+              <Skeleton className="resume-spinner" />
+            </div>
+          </div>
+        </section>
       </main>
     );
   }
@@ -97,6 +117,7 @@ export function EditResume() {
       <main className="resume edit-resume">
         <EditResumeHeader />
         <Alert variant="destructive" className="edit-resume-load-error">
+          <CircleAlert aria-hidden="true" />
           <AlertTitle>Unable to load resume</AlertTitle>
           <AlertDescription>{error}</AlertDescription>
         </Alert>
@@ -138,18 +159,34 @@ export function EditResume() {
 
       {error && !confirmOpen && (
         <Alert variant="destructive" className="edit-resume-alert">
+          <CircleAlert aria-hidden="true" />
           <AlertTitle>Update failed</AlertTitle>
           <AlertDescription>{error}</AlertDescription>
+          <AlertAction>
+            <Button variant="ghost" size="icon-xs" aria-label="Dismiss error" onClick={clearError}>
+              <X aria-hidden="true" />
+            </Button>
+          </AlertAction>
         </Alert>
       )}
 
       {saved && (
         <Alert className="edit-resume-alert edit-resume-saved" role="status">
-          <CheckCircle2 aria-hidden="true" />
+          <CheckCircle2 className="edit-resume-saved-icon" aria-hidden="true" />
           <div>
             <AlertTitle>Resume updated</AlertTitle>
             <AlertDescription>Your changes are now published.</AlertDescription>
           </div>
+          <AlertAction>
+            <Button
+              variant="ghost"
+              size="icon-xs"
+              aria-label="Dismiss success message"
+              onClick={() => setSaved(false)}
+            >
+              <X aria-hidden="true" />
+            </Button>
+          </AlertAction>
         </Alert>
       )}
 
@@ -175,12 +212,6 @@ export function EditResume() {
             <DialogDescription>This replaces the published resume.</DialogDescription>
           </DialogHeader>
 
-          {error && (
-            <Alert variant="destructive">
-              <AlertDescription>{error}</AlertDescription>
-            </Alert>
-          )}
-
           <DialogFooter>
             <Button disabled={saving} onClick={handleUpdate}>
               <Save aria-hidden="true" />
@@ -191,6 +222,23 @@ export function EditResume() {
               Cancel
             </Button>
           </DialogFooter>
+
+          {error && (
+            <Alert variant="destructive">
+              <CircleAlert aria-hidden="true" />
+              <AlertDescription>{error}</AlertDescription>
+              <AlertAction>
+                <Button
+                  variant="ghost"
+                  size="icon-xs"
+                  aria-label="Dismiss error"
+                  onClick={clearError}
+                >
+                  <X aria-hidden="true" />
+                </Button>
+              </AlertAction>
+            </Alert>
+          )}
         </DialogContent>
       </Dialog>
 
@@ -201,7 +249,7 @@ export function EditResume() {
               <DialogTitle ref={previewTitleRef} tabIndex={-1}>
                 Draft preview
               </DialogTitle>
-              <DialogDescription>Current draft. Not published.</DialogDescription>
+              <DialogDescription>Current draft, not published.</DialogDescription>
             </DialogHeader>
 
             <div className="edit-resume-preview-content">

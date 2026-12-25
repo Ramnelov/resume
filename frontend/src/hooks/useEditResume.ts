@@ -170,9 +170,17 @@ export function useEditResume() {
     return () => controller.abort();
   }, [fetchResume]);
 
+  const clearError = useCallback(() => {
+    setState((prev) => ({
+      ...prev,
+      error: null,
+    }));
+  }, []);
+
   return {
     ...state,
     fetchResume,
     updateResume,
+    clearError,
   };
 }

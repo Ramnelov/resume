@@ -309,23 +309,40 @@
 }
 
 .edit-resume-alert {
-  margin-top: 1rem;
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 40;
+  width: min(28rem, calc(100vw - 2.5rem));
 }
 
 .edit-resume-saved {
-  border-color: color-mix(in oklch, oklch(0.62 0.15 150) 35%, var(--border));
+  border-color: oklch(0.62 0.15 150);
 }
 
-.edit-resume-saved > svg {
+.edit-resume-saved-icon {
   color: oklch(0.55 0.15 150);
 }
 
 .edit-resume-loading {
+  position: relative;
   display: flex;
   min-height: 0;
   flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.edit-resume-loading-indicator {
+  position: absolute;
+  inset: 0;
+  display: flex;
   align-items: center;
   justify-content: center;
+  pointer-events: none;
+}
+
+.edit-resume-loading .edit-resume-textarea {
+  opacity: 1;
 }
 
 .edit-resume-load-error {
@@ -529,6 +546,13 @@
     overflow: visible;
   }
 
+  .edit-resume-alert {
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    left: 1rem;
+    width: auto;
+  }
+
   .edit-resume-header {
     align-items: flex-start;
     flex-direction: column;
@@ -553,6 +577,10 @@
     padding: 0.9rem;
     font-size: 0.8rem;
     resize: vertical;
+  }
+
+  .edit-resume-loading {
+    flex: 0 0 auto;
   }
 
   .edit-resume-actions {
