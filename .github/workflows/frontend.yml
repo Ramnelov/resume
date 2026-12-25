@@ -6,7 +6,7 @@ on:
       - main
     paths:
       - "frontend/**"
-      - ".github/workflows/**"
+      - ".github/workflows/frontent.yml"
       - ".github/actions/**"
       - "package.json"
       - "pnpm-lock.yaml"
@@ -20,7 +20,7 @@ on:
       - main
     paths:
       - "frontend/**"
-      - ".github/workflows/**"
+      - ".github/workflows/frontend.yml"
       - ".github/actions/**"
       - "package.json"
       - "pnpm-lock.yaml"
