@@ -5,8 +5,15 @@ import tailwindcss from "@tailwindcss/vite";
 
 import { cloudflare } from "@cloudflare/vite-plugin";
 
+const cloudflarePlugins = process.env.VITEST ? [] : [cloudflare()];
+
 export default defineConfig({
-  plugins: [react(), babel({ presets: [reactCompilerPreset()] }), cloudflare(), tailwindcss()],
+  plugins: [
+    react(),
+    babel({ presets: [reactCompilerPreset()] }),
+    ...cloudflarePlugins,
+    tailwindcss(),
+  ],
 
   test: {
     globals: true,
