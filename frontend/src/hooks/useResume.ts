@@ -1,8 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
 
-const FILES_URL = import.meta.env.VITE_FILES_URL;
-const RESUME_FILE = import.meta.env.VITE_RESUME_FILE;
-
 interface ResumeState {
   content: string | null;
   loading: boolean;
@@ -10,6 +7,9 @@ interface ResumeState {
 }
 
 export function useResume() {
+  const filesDomain = import.meta.env.VITE_FILES_DOMAIN;
+  const resumeFile = import.meta.env.VITE_RESUME_FILE;
+
   const [state, setState] = useState<ResumeState>({
     content: null,
     loading: true,
@@ -24,7 +24,7 @@ export function useResume() {
         error: null,
       }));
 
-      const response = await fetch(`${FILES_URL}/${RESUME_FILE}`, {
+      const response = await fetch(`https://${filesDomain}/${resumeFile}`, {
         signal,
       });
 

@@ -4,11 +4,8 @@ import { defineConfig } from "vitest/config";
 import tailwindcss from "@tailwindcss/vite";
 
 import { cloudflare } from "@cloudflare/vite-plugin";
-import { resolve } from "path";
 
 export default defineConfig({
-  envDir: resolve(import.meta.dirname, ".."),
-
   plugins: [react(), babel({ presets: [reactCompilerPreset()] }), cloudflare(), tailwindcss()],
 
   test: {

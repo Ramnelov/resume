@@ -63,6 +63,8 @@ jobs:
       run:
         working-directory: backend
     env:
+      API_DOMAIN: ${{ vars.API_DOMAIN }}
+      FILES_BUCKET_NAME: ${{ vars.FILES_BUCKET_NAME }}
       VITE_RESUME_FILE: ${{ vars.RESUME_FILE }}
 
     steps:
@@ -90,6 +92,9 @@ jobs:
       - verify-backend
       - build-backend
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    env:
+      API_DOMAIN: ${{ vars.API_DOMAIN }}
+      FILES_BUCKET_NAME: ${{ vars.FILES_BUCKET_NAME }}
 
     steps:
       - uses: actions/checkout@v7.0.1

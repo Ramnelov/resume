@@ -1,13 +1,13 @@
 import { env } from "node:process";
 
 async function main() {
-  const url = env.HEALTH_CHECK_URL;
+  const domain = env.HEALTH_CHECK_DOMAIN;
 
-  if (!url) {
-    throw new Error("HEALTH_CHECK_URL is required");
+  if (!domain) {
+    throw new Error("HEALTH_CHECK_DOMAIN is required");
   }
 
-  const response = await fetch(url, {
+  const response = await fetch(`https://${domain}`, {
     signal: AbortSignal.timeout(30_000),
   });
 

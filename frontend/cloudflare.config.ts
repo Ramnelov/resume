@@ -1,4 +1,16 @@
+import process from "node:process";
 import type { CloudflareConfig } from "cf/config";
+import { existsSync } from "node:fs";
+
+if (existsSync(".env")) {
+  process.loadEnvFile(".env");
+}
+
+const websiteDomain = process.env.WEBSITE_DOMAIN!;
+
+if (!websiteDomain) {
+  throw new Error("WEBSITE_DOMAIN must be set to configure the frontend domains.");
+}
 
 export default {
   worker: {
@@ -20,6 +32,6 @@ export default {
     assets: {
       notFoundHandling: "single-page-application",
     },
-    domains: ["ramnelov.com", "www.ramnelov.com"],
+    domains: [websiteDomain, `www.${websiteDomain}`],
   },
 } satisfies CloudflareConfig;

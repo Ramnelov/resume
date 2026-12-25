@@ -1,7 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
 
-const API_URL = import.meta.env.VITE_API_URL;
-
 const EXAMPLE_MARKDOWN = `# Welcome to Markdown
 
 This is **bold text** and this is *italic text*.
@@ -50,6 +48,9 @@ interface EditResumeState {
 }
 
 export function useEditResume() {
+  const apiDomain = import.meta.env.VITE_API_DOMAIN;
+  const resumeUrl = `https://${apiDomain}/resume`;
+
   const [state, setState] = useState<EditResumeState>({
     content: null,
     loading: true,
@@ -74,7 +75,7 @@ export function useEditResume() {
         return;
       }
 
-      const response = await fetch(`${API_URL}/resume`, { signal });
+      const response = await fetch(resumeUrl, { signal });
 
       if (!response.ok) {
         throw new Error("Failed to fetch resume");
@@ -120,7 +121,7 @@ export function useEditResume() {
         return true;
       }
 
-      const response = await fetch(`${API_URL}/resume`, {
+      const response = await fetch(resumeUrl, {
         method: "PUT",
         headers: {
           "Content-Type": "text/markdown; charset=utf-8",

@@ -66,8 +66,10 @@ jobs:
       run:
         working-directory: frontend
     env:
-      VITE_FILES_URL: ${{ vars.FILES_URL }}
+      VITE_FILES_DOMAIN: ${{ vars.FILES_DOMAIN }}
       VITE_RESUME_FILE: ${{ vars.RESUME_FILE }}
+      VITE_API_DOMAIN: ${{ vars.API_DOMAIN }}
+      WEBSITE_DOMAIN: ${{ vars.WEBSITE_DOMAIN }}
 
     steps:
       - uses: actions/checkout@v7.0.1
@@ -94,6 +96,8 @@ jobs:
       - verify-frontend
       - build-frontend
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    env:
+      WEBSITE_DOMAIN: ${{ vars.WEBSITE_DOMAIN }}
 
     steps:
       - uses: actions/checkout@v7.0.1
