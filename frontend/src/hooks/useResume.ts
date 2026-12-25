@@ -26,6 +26,7 @@ export function useResume() {
 
       const response = await fetch(`https://${filesDomain}/${resumeFile}`, {
         signal,
+        cache: "no-cache",
       });
 
       if (!response.ok) {

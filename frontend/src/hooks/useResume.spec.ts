@@ -36,7 +36,10 @@ describe("useResume", () => {
       expect(result.current.content).toBe(content);
     });
 
-    expect(fetch).toHaveBeenCalledOnce();
+    expect(fetch).toHaveBeenCalledWith(
+      expect.stringMatching(/^https:\/\/.*\/.*$/),
+      expect.objectContaining({ cache: "no-cache" }),
+    );
     expect(result.current.loading).toBe(false);
     expect(result.current.error).toBeNull();
   });

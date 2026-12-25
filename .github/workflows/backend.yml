@@ -65,6 +65,8 @@ jobs:
     env:
       API_DOMAIN: ${{ vars.API_DOMAIN }}
       FILES_BUCKET_NAME: ${{ vars.FILES_BUCKET_NAME }}
+      VITE_FILES_DOMAIN: ${{ vars.FILES_DOMAIN }}
+      VITE_FILES_ZONE_ID: ${{ vars.FILES_ZONE_ID }}
       VITE_RESUME_FILE: ${{ vars.RESUME_FILE }}
       VITE_WEBSITE_DOMAIN: ${{ vars.WEBSITE_DOMAIN }}
 

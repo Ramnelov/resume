@@ -134,6 +134,12 @@ export function useEditResume() {
       });
 
       if (!response.ok) {
+        if (response.status === 502) {
+          throw new Error(
+            "Resume was saved, but the CDN cache could not be refreshed. Please retry the update.",
+          );
+        }
+
         throw new Error("Failed to update resume");
       }
 
