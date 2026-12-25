@@ -230,28 +230,6 @@ export function EditResume() {
             <DialogDescription>This replaces the published resume.</DialogDescription>
           </DialogHeader>
 
-          <DialogFooter>
-            <Button
-              disabled={saving}
-              aria-label={saving ? "Saving resume" : undefined}
-              aria-busy={saving}
-              onClick={handleUpdate}
-            >
-              {saving ? (
-                <LoaderCircle className="animate-spin" aria-hidden="true" />
-              ) : (
-                <>
-                  <Save aria-hidden="true" />
-                  Confirm update
-                </>
-              )}
-            </Button>
-
-            <Button variant="outline" disabled={saving} onClick={() => setConfirmOpen(false)}>
-              Cancel
-            </Button>
-          </DialogFooter>
-
           {error && (
             <Alert variant="destructive">
               <CircleAlert aria-hidden="true" />
@@ -268,6 +246,26 @@ export function EditResume() {
               </AlertAction>
             </Alert>
           )}
+
+          <DialogFooter>
+            <Button
+              disabled={saving}
+              aria-label={saving ? "Saving resume" : undefined}
+              aria-busy={saving}
+              onClick={handleUpdate}
+            >
+              {saving ? (
+                <LoaderCircle className="animate-spin" aria-hidden="true" />
+              ) : (
+                <Save aria-hidden="true" />
+              )}
+              Confirm update
+            </Button>
+
+            <Button variant="outline" disabled={saving} onClick={() => setConfirmOpen(false)}>
+              Cancel
+            </Button>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
 
