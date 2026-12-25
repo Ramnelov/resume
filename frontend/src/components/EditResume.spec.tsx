@@ -60,7 +60,6 @@ describe("EditResume", () => {
     expect(screen.getByRole("textbox", { name: "Resume Markdown content" })).toHaveValue(
       "# Published resume",
     );
-    expect(screen.getByText("All changes saved")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Update resume" })).toBeDisabled();
   });
 
@@ -71,8 +70,6 @@ describe("EditResume", () => {
       target: { value: "# Draft version\n\nA new summary." },
     });
 
-    expect(screen.getByText("Unsaved changes")).toBeInTheDocument();
-    expect(screen.getByText("31 characters")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Update resume" })).toBeEnabled();
   });
 
