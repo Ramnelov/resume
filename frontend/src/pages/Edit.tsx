@@ -1,15 +1,5 @@
-import { useAuth } from "../hooks/useAuth";
+import { EditResume } from "#components/EditResume";
 
 export function Edit() {
-  const { user, loading, error } = useAuth();
-
-  if (loading) return <p>Loading...</p>;
-
-  if (error) return <p>{error}</p>;
-
-  return (
-    <main>
-      <p>Logged in as: {user?.email}</p>
-    </main>
-  );
+  return <EditResume />;
 }

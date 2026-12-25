@@ -1,119 +1,156 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/inter";
 
-/* ========================================
-   THEME
-======================================== */
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  color-scheme: light;
-
-  --bg: #faf9f6;
-  --text: #242424;
-  --muted: #777;
-  --subtle: #999;
-  --border: #e8e6e1;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --code-bg: #f3f2ef;
-  --selection: #dbeafe;
+  --background: oklch(0.985 0.005 90);
+  --foreground: oklch(0.24 0 0);
+  --card: oklch(0.995 0.003 90);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.52 0.18 255);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.96 0.006 90);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.96 0.006 90);
+  --muted-foreground: oklch(0.53 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.92 0.006 90);
+  --input: oklch(0.92 0.006 90);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]):not([data-theme="dark"]) {
-    color-scheme: dark;
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: "Inter Variable", sans-serif;
 
-    --bg: #151515;
-    --text: #eeeeee;
-    --muted: #a0a0a0;
-    --subtle: #777;
-    --border: #303030;
-    --accent: #60a5fa;
-    --accent-hover: #93c5fd;
-    --code-bg: #222222;
-    --selection: #1e3a5f;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+.dark {
+  --background: oklch(0.17 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.2 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.72 0.14 250);
+  --primary-foreground: oklch(0.17 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
   }
 }
-
-:root[data-theme="light"] {
-  color-scheme: light;
-
-  --bg: #faf9f6;
-  --text: #242424;
-  --muted: #777;
-  --subtle: #999;
-  --border: #e8e6e1;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --code-bg: #f3f2ef;
-  --selection: #dbeafe;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-
-  --bg: #151515;
-  --text: #eeeeee;
-  --muted: #a0a0a0;
-  --subtle: #777;
-  --border: #303030;
-  --accent: #60a5fa;
-  --accent-hover: #93c5fd;
-  --code-bg: #222222;
-  --selection: #1e3a5f;
-}
-
-/* ========================================
-   GLOBAL
-======================================== */
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  background: var(--bg);
-  color: var(--text);
-  font-family: "DM Sans", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-button,
-input,
-textarea {
-  font: inherit;
-}
-
-::selection {
-  background: var(--selection);
-  color: var(--text);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* ========================================
-   APP LAYOUT
-======================================== */
 
 .resume {
+  --resume-muted: var(--muted-foreground);
+  --resume-subtle: color-mix(in oklch, var(--muted-foreground) 68%, var(--background));
+  --resume-accent: var(--primary);
+  --resume-accent-hover: color-mix(in oklch, var(--primary) 78%, var(--foreground));
+  --resume-code-bg: var(--muted);
   width: calc(100% - 2.25rem);
   max-width: 900px;
   min-height: 100vh;
@@ -123,16 +160,197 @@ textarea {
   line-height: 1.75;
 }
 
-@media (min-width: 640px) {
-  .resume {
-    width: calc(100% - 3rem);
-    padding-block: 6rem;
-  }
+.edit-resume {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
 }
 
-/* ========================================
-   LOADING & ERROR
-======================================== */
+.edit-resume-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.edit-resume-header h1 {
+  margin: 0;
+  font-size: clamp(2.75rem, 7vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.07em;
+  line-height: 1.05;
+}
+
+.edit-resume-preview-trigger {
+  flex: 0 0 auto;
+  gap: 0.5rem;
+}
+
+.edit-resume-preview-trigger svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.edit-resume-preview-dialog {
+  display: flex;
+  width: min(900px, calc(100vw - 2rem));
+  max-width: 900px;
+  max-height: calc(100dvh - 2rem);
+  flex-direction: column;
+  gap: 1.25rem;
+  overflow: hidden;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.edit-resume-preview-dialog [data-slot="dialog-header"] {
+  padding-right: 2rem;
+}
+
+.edit-resume-preview-content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 0.25rem 0.25rem;
+}
+
+.edit-resume-preview-content .resume-preview {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.edit-resume-empty-preview {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+}
+
+.edit-resume-editor {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--card);
+  box-shadow: 0 2px 6px color-mix(in oklch, var(--foreground) 3%, transparent);
+}
+
+.edit-resume-toolbar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 0.2rem 0.9rem;
+}
+
+.edit-resume-label {
+  color: var(--foreground);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.edit-resume-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: auto;
+  padding: 0.35rem 0.65rem;
+  color: var(--muted-foreground);
+}
+
+.edit-resume-status-dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: oklch(0.62 0.15 150);
+}
+
+.edit-resume-status-dot.is-dirty {
+  background: oklch(0.72 0.15 75);
+}
+
+.edit-resume-textarea {
+  min-height: 0;
+  height: 0;
+  flex: 1 1 auto;
+  padding: 1.25rem 1.35rem;
+  border-radius: 0.65rem;
+  background: var(--background);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.75;
+  tab-size: 2;
+  field-sizing: fixed;
+  overflow-y: auto;
+  resize: none;
+}
+
+.edit-resume-editor-footer {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0.25rem 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.edit-resume-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.edit-resume-actions p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+}
+
+.edit-resume-actions button,
+.edit-resume [data-slot="dialog-footer"] button {
+  gap: 0.5rem;
+}
+
+.edit-resume-actions button svg,
+.edit-resume [data-slot="dialog-footer"] button svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.edit-resume-alert {
+  margin-top: 1rem;
+}
+
+.edit-resume-saved {
+  border-color: color-mix(in oklch, oklch(0.62 0.15 150) 35%, var(--border));
+}
+
+.edit-resume-saved > svg {
+  color: oklch(0.55 0.15 150);
+}
+
+.edit-resume-loading {
+  min-height: 60vh;
+  padding-top: 0.75rem;
+}
+
+.edit-resume-load-error {
+  margin-top: 2rem;
+}
 
 .resume-status {
   display: flex;
@@ -145,8 +363,9 @@ textarea {
   width: 36px;
   height: 36px;
   border: 3px solid var(--border);
-  border-top-color: var(--accent);
+  border-top-color: var(--resume-accent);
   border-radius: 50%;
+  background: transparent;
   animation: resume-spin 0.8s linear infinite;
 }
 
@@ -156,69 +375,30 @@ textarea {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .resume-spinner {
-    animation: none;
-  }
-}
-
 .resume-error {
   display: flex;
   min-height: 60vh;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 0.75rem;
+  border: 0;
+  background: transparent;
   text-align: center;
-}
-
-.resume-error-icon {
-  display: flex;
-  width: 36px;
-  height: 36px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgb(248 113 113 / 50%);
-  border-radius: 50%;
-  color: #f87171;
-  font-size: 1.125rem;
 }
 
 .resume-error-message {
   margin: 0;
-  color: var(--muted);
+  color: var(--resume-muted);
   font-size: 0.875rem;
 }
 
-.resume-reload {
-  margin-top: 4px;
-  padding: 8px 16px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  color: var(--text);
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition:
-    border-color 0.2s ease,
-    color 0.2s ease;
+.resume-content {
+  font-size: 1rem;
+  line-height: 1.75;
 }
 
-.resume-reload:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.resume-reload:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* ========================================
-   RESUME HEADINGS
-======================================== */
-
-.resume h1 {
+.resume-content h1 {
   margin: 0;
   font-size: clamp(3rem, 8vw, 5rem);
   font-weight: 700;
@@ -226,7 +406,7 @@ textarea {
   line-height: 1.05;
 }
 
-.resume h2 {
+.resume-content h2 {
   margin: 76px 0 28px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--border);
@@ -236,7 +416,7 @@ textarea {
   text-transform: uppercase;
 }
 
-.resume h3 {
+.resume-content h3 {
   margin: 32px 0 4px;
   font-size: 1.35rem;
   font-weight: 650;
@@ -244,151 +424,190 @@ textarea {
   line-height: 1.3;
 }
 
-/* ========================================
-   CONTENT
-======================================== */
-
-.resume p,
-.resume li {
-  color: var(--muted);
+.resume-content p,
+.resume-content li {
+  color: var(--resume-muted);
 }
 
-.resume p {
+.resume-content p {
   margin: 12px 0;
 }
 
-.resume > p:first-of-type {
+.resume-content > p:first-of-type {
   margin-top: 20px;
-  color: var(--text);
+  color: var(--foreground);
   font-size: 1.35rem;
   font-weight: 500;
   letter-spacing: -0.025em;
 }
 
-.resume h3 + p {
+.resume-content h3 + p {
   margin-top: 4px;
 }
 
-.resume h3 + p + p {
+.resume-content h3 + p + p {
   margin-top: 4px;
-  color: var(--subtle);
+  color: var(--resume-subtle);
   font-size: 0.9rem;
 }
 
-.resume strong {
-  color: var(--text);
+.resume-content strong {
+  color: var(--foreground);
   font-weight: 600;
 }
 
-/* ========================================
-   LINKS
-======================================== */
-
-.resume a {
-  color: var(--accent);
+.resume-content a {
+  color: var(--resume-accent);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
-.resume a:hover {
-  color: var(--accent-hover);
+.resume-content a:hover {
+  color: var(--resume-accent-hover);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.resume a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
+.resume-content a:focus-visible {
   border-radius: 2px;
+  outline: 2px solid var(--resume-accent);
+  outline-offset: 4px;
 }
 
-/* ========================================
-   LISTS
-======================================== */
-
-.resume ul,
-.resume ol {
+.resume-content ul,
+.resume-content ol {
   margin: 16px 0;
   padding-left: 24px;
 }
 
-.resume li {
+.resume-content li {
   margin: 8px 0;
   padding-left: 4px;
 }
 
-.resume li::marker {
-  color: var(--subtle);
+.resume-content li::marker {
+  color: var(--resume-subtle);
 }
 
-.resume li > p {
+.resume-content li > p {
   margin: 4px 0;
 }
 
-/* ========================================
-   CODE
-======================================== */
-
-.resume code {
+.resume-content code {
   padding: 3px 8px;
   border: 1px solid var(--border);
   border-radius: 5px;
-  background: var(--code-bg);
-  color: var(--muted);
+  background: var(--resume-code-bg);
+  color: var(--resume-muted);
   font-family: inherit;
   font-size: 0.85em;
 }
 
-.resume pre {
+.resume-content pre {
   overflow-x: auto;
   margin: 24px 0;
   padding: 20px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: var(--code-bg);
+  background: var(--resume-code-bg);
 }
 
-.resume pre code {
+.resume-content pre code {
   padding: 0;
   border: 0;
   background: none;
 }
 
-/* ========================================
-   BLOCKQUOTES & DIVIDERS
-======================================== */
-
-.resume blockquote {
+.resume-content blockquote {
   margin: 24px 0;
   padding-left: 20px;
   border-left: 3px solid var(--border);
-  color: var(--muted);
+  color: var(--resume-muted);
 }
 
-.resume blockquote p {
+.resume-content blockquote p {
   margin: 8px 0;
 }
 
-.resume hr {
+.resume-content hr {
   margin: 56px 0;
   border: 0;
   border-top: 1px solid var(--border);
 }
 
-/* ========================================
-   RESPONSIVE
-======================================== */
+@media (min-width: 640px) {
+  .resume {
+    width: calc(100% - 3rem);
+    padding-block: 6rem;
+  }
+}
 
 @media (max-width: 600px) {
-  .resume h2 {
+  .edit-resume {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .edit-resume-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .edit-resume-editor {
+    flex: 0 0 auto;
+    padding: 0.65rem;
+  }
+
+  .edit-resume-textarea {
+    height: 55dvh;
+    min-height: 12rem;
+    max-height: 60dvh;
+    flex: 0 0 auto;
+    padding: 0.9rem;
+    font-size: 0.8rem;
+    resize: vertical;
+  }
+
+  .edit-resume-editor-footer {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .edit-resume-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .edit-resume-actions button {
+    width: 100%;
+  }
+
+  .resume-content h2 {
     margin-top: 56px;
   }
 
-  .resume h3 {
+  .resume-content h3 {
     font-size: 1.2rem;
   }
 
-  .resume hr {
+  .resume-content hr {
     margin: 40px 0;
+  }
+
+  .resume-error {
+    padding-inline: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

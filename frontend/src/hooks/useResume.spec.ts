@@ -13,7 +13,7 @@ describe("useResume", () => {
 
     const { result } = renderHook(() => useResume());
 
-    expect(result.current).toEqual({
+    expect(result.current).toMatchObject({
       content: null,
       loading: true,
       error: null,

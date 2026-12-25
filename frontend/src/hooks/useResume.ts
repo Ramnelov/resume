@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 
 const FILES_URL = import.meta.env.VITE_FILES_URL;
 const RESUME_FILE = import.meta.env.VITE_RESUME_FILE;
@@ -16,47 +16,56 @@ export function useResume() {
     error: null,
   });
 
+  const fetchResume = useCallback(async (signal?: AbortSignal) => {
+    try {
+      setState((prev) => ({
+        ...prev,
+        loading: true,
+        error: null,
+      }));
+
+      const response = await fetch(`${FILES_URL}/${RESUME_FILE}`, {
+        signal,
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch resume");
+      }
+
+      const content = await response.text();
+
+      if (!content.trim()) {
+        throw new Error("Resume content is empty");
+      }
+
+      setState({
+        content,
+        loading: false,
+        error: null,
+      });
+    } catch (error) {
+      if (!signal?.aborted) {
+        console.error(error);
+
+        setState((prev) => ({
+          ...prev,
+          loading: false,
+          error: error instanceof Error ? error.message : "Failed to fetch resume",
+        }));
+      }
+    }
+  }, []);
+
   useEffect(() => {
     const controller = new AbortController();
 
-    async function fetchResume() {
-      try {
-        const response = await fetch(`${FILES_URL}/${RESUME_FILE}`, {
-          signal: controller.signal,
-        });
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch resume");
-        }
-
-        const text = await response.text();
-
-        if (!text.trim()) {
-          throw new Error("Resume content is empty");
-        }
-
-        setState({
-          content: text,
-          loading: false,
-          error: null,
-        });
-      } catch (error) {
-        if (!controller.signal.aborted) {
-          console.error(error);
-
-          setState({
-            content: null,
-            loading: false,
-            error: error instanceof Error ? error.message : "Failed to fetch resume",
-          });
-        }
-      }
-    }
-
-    fetchResume();
+    fetchResume(controller.signal);
 
     return () => controller.abort();
-  }, []);
+  }, [fetchResume]);
 
-  return state;
+  return {
+    ...state,
+    fetchResume,
+  };
 }

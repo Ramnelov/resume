@@ -14,6 +14,7 @@ describe("Resume", () => {
       content: "# My Test Resume\n\nSoftware Engineer",
       loading: false,
       error: null,
+      fetchResume: vi.fn(),
     });
 
     render(<Resume />);
@@ -27,6 +28,7 @@ describe("Resume", () => {
       content: null,
       loading: true,
       error: null,
+      fetchResume: vi.fn(),
     });
 
     render(<Resume />);
@@ -40,6 +42,7 @@ describe("Resume", () => {
       content: null,
       loading: false,
       error: "Failed to fetch resume",
+      fetchResume: vi.fn(),
     });
 
     render(<Resume />);

@@ -1,48 +1,55 @@
 import ReactMarkdown from "react-markdown";
 import { useResume } from "../hooks/useResume";
+import { Skeleton } from "./ui/skeleton";
+import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
+import { Button } from "./ui/button";
 
 function ResumeLoading() {
   return (
-    <div className="resume-status">
-      <div className="resume-spinner" />
+    <div className="resume-status" role="status" aria-label="Loading resume">
+      <Skeleton className="resume-spinner" />
     </div>
   );
 }
 
 function ResumeError() {
   return (
-    <div className="resume-error">
-      <div className="resume-error-icon">!</div>
-      <p className="resume-error-message">Unable to load resume.</p>
-      <button type="button" className="resume-reload" onClick={() => window.location.reload()}>
-        Reload page
-      </button>
-    </div>
+    <Alert variant="destructive" className="resume-error">
+      <AlertTitle>Unable to load resume.</AlertTitle>
+      <AlertDescription>
+        <p className="resume-error-message">Something went wrong while fetching the resume.</p>
+        <Button variant="outline" onClick={() => window.location.reload()}>
+          Reload page
+        </Button>
+      </AlertDescription>
+    </Alert>
   );
 }
 
 export function Resume() {
   const { content, loading, error } = useResume();
 
-  if (loading) {
-    return <ResumeLoading />;
-  }
-
-  if (error) {
-    return <ResumeError />;
-  }
-
   return (
-    <ReactMarkdown
-      components={{
-        a: ({ href, children }) => (
-          <a href={href} target="_blank" rel="noopener noreferrer">
-            {children}
-          </a>
-        ),
-      }}
-    >
-      {content ?? ""}
-    </ReactMarkdown>
+    <main className="resume">
+      {loading ? (
+        <ResumeLoading />
+      ) : error ? (
+        <ResumeError />
+      ) : (
+        <div className="resume-content">
+          <ReactMarkdown
+            components={{
+              a: ({ href, children }) => (
+                <a href={href} target="_blank" rel="noopener noreferrer">
+                  {children}
+                </a>
+              ),
+            }}
+          >
+            {content ?? ""}
+          </ReactMarkdown>
+        </div>
+      )}
+    </main>
   );
 }
