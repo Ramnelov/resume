@@ -27,7 +27,17 @@ async function invalidateResumeCache(token: string) {
   );
 
   if (!response.ok) {
-    throw new Error(`Cloudflare cache invalidation failed with status ${response.status}`);
+    if (!response.ok) {
+      const body = await response.text();
+
+      console.error("Cloudflare cache invalidation API returned an error", {
+        status: response.status,
+        statusText: response.statusText,
+        body,
+      });
+
+      throw new Error(`Cloudflare cache invalidation failed with status ${response.status}`);
+    }
   }
 
   const result: unknown = await response.json();
