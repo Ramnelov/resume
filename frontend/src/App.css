@@ -186,6 +186,13 @@
   line-height: 1.05;
 }
 
+.edit-resume-header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
 .edit-resume-preview-trigger {
   flex: 0 0 auto;
   gap: 0.5rem;
@@ -259,26 +266,6 @@
   font-weight: 600;
 }
 
-.edit-resume-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  height: auto;
-  padding: 0.35rem 0.65rem;
-  color: var(--muted-foreground);
-}
-
-.edit-resume-status-dot {
-  width: 0.42rem;
-  height: 0.42rem;
-  border-radius: 50%;
-  background: oklch(0.62 0.15 150);
-}
-
-.edit-resume-status-dot.is-dirty {
-  background: oklch(0.72 0.15 75);
-}
-
 .edit-resume-textarea {
   min-height: 0;
   height: 0;
@@ -293,16 +280,6 @@
   field-sizing: fixed;
   overflow-y: auto;
   resize: none;
-}
-
-.edit-resume-editor-footer {
-  display: flex;
-  flex: 0 0 auto;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.75rem 0.25rem 0;
-  color: var(--muted-foreground);
-  font-size: 0.75rem;
 }
 
 .edit-resume-actions {
@@ -559,6 +536,10 @@
     margin-bottom: 1.75rem;
   }
 
+  .edit-resume-header-actions {
+    align-self: flex-end;
+  }
+
   .edit-resume-editor {
     flex: 0 0 auto;
     padding: 0.65rem;
@@ -572,11 +553,6 @@
     padding: 0.9rem;
     font-size: 0.8rem;
     resize: vertical;
-  }
-
-  .edit-resume-editor-footer {
-    flex-direction: column;
-    gap: 0.15rem;
   }
 
   .edit-resume-actions {

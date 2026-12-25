@@ -1,9 +1,8 @@
 import ReactMarkdown from "react-markdown";
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, Eye, Save } from "lucide-react";
+import { CheckCircle2, Eye, RotateCcw, Save } from "lucide-react";
 import { useEditResume } from "../hooks/useEditResume";
 import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
-import { Badge } from "./ui/badge";
 import { Textarea } from "./ui/textarea";
 import { Button } from "./ui/button";
 import { Skeleton } from "./ui/skeleton";
@@ -16,23 +15,41 @@ import {
   DialogTitle,
 } from "./ui/dialog";
 
-function EditResumeHeader({ onPreview }: { onPreview?: () => void }) {
+function EditResumeHeader({
+  onPreview,
+  onReset,
+  resetDisabled,
+}: {
+  onPreview?: () => void;
+  onReset?: () => void;
+  resetDisabled?: boolean;
+}) {
   return (
     <header className="edit-resume-header">
       <div>
         <h1>Edit resume</h1>
       </div>
 
-      {onPreview && (
-        <Button
-          type="button"
-          variant="outline"
-          className="edit-resume-preview-trigger"
-          onClick={onPreview}
-        >
-          <Eye aria-hidden="true" />
-          Preview draft
-        </Button>
+      {(onReset || onPreview) && (
+        <div className="edit-resume-header-actions">
+          {onReset && (
+            <Button type="button" variant="outline" disabled={resetDisabled} onClick={onReset}>
+              <RotateCcw aria-hidden="true" />
+              Reset draft
+            </Button>
+          )}
+          {onPreview && (
+            <Button
+              type="button"
+              variant="outline"
+              className="edit-resume-preview-trigger"
+              onClick={onPreview}
+            >
+              <Eye aria-hidden="true" />
+              Preview draft
+            </Button>
+          )}
+        </div>
       )}
     </header>
   );
@@ -89,24 +106,20 @@ export function EditResume() {
 
   return (
     <main className="resume edit-resume">
-      <EditResumeHeader onPreview={() => setPreviewOpen(true)} />
+      <EditResumeHeader
+        onPreview={() => setPreviewOpen(true)}
+        onReset={() => {
+          setDraft(content);
+          setSaved(false);
+        }}
+        resetDisabled={!hasChanges}
+      />
 
       <section className="edit-resume-editor" aria-label="Resume editor">
         <div className="edit-resume-toolbar">
           <label htmlFor="resume-markdown" className="edit-resume-label">
             Markdown
           </label>
-          <Badge
-            variant={hasChanges ? "secondary" : "outline"}
-            className="edit-resume-status"
-            aria-live="polite"
-          >
-            <span
-              className={`edit-resume-status-dot${hasChanges ? " is-dirty" : ""}`}
-              aria-hidden="true"
-            />
-            {hasChanges ? "Unsaved changes" : saved ? "Saved just now" : "All changes saved"}
-          </Badge>
         </div>
 
         <Textarea
@@ -121,10 +134,6 @@ export function EditResume() {
           placeholder="Write your resume in Markdown..."
           className="edit-resume-textarea"
         />
-
-        <div className="edit-resume-editor-footer">
-          <span>{draft.length.toLocaleString()} characters</span>
-        </div>
       </section>
 
       {error && !confirmOpen && (
@@ -145,8 +154,6 @@ export function EditResume() {
       )}
 
       <footer className="edit-resume-actions">
-        <p>Changes remain unpublished until confirmed.</p>
-
         <Button
           disabled={!hasChanges || !draft.trim() || saving}
           onClick={() => setConfirmOpen(true)}
@@ -175,13 +182,13 @@ export function EditResume() {
           )}
 
           <DialogFooter>
-            <Button variant="outline" disabled={saving} onClick={() => setConfirmOpen(false)}>
-              Cancel
-            </Button>
-
             <Button disabled={saving} onClick={handleUpdate}>
               <Save aria-hidden="true" />
               {saving ? "Updating..." : "Confirm update"}
+            </Button>
+
+            <Button variant="outline" disabled={saving} onClick={() => setConfirmOpen(false)}>
+              Cancel
             </Button>
           </DialogFooter>
         </DialogContent>

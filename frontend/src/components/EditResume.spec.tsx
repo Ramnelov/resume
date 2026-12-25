@@ -99,6 +99,19 @@ describe("EditResume", () => {
     ).toBe(0);
   });
 
+  it("should reset the draft to the published resume", () => {
+    render(<EditResume />);
+    const editor = screen.getByRole("textbox", { name: "Resume Markdown content" });
+
+    fireEvent.change(editor, {
+      target: { value: "# Draft version" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Reset draft" }));
+
+    expect(editor).toHaveValue("# Published resume");
+    expect(screen.getByRole("button", { name: "Update resume" })).toBeDisabled();
+  });
+
   it("should publish confirmed changes", async () => {
     const updateResume = vi.fn().mockResolvedValue(true);
 
