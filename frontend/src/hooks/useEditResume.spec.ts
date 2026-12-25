@@ -40,7 +40,10 @@ describe("useEditResume", () => {
     expect(result.current.loading).toBe(false);
     expect(result.current.saving).toBe(false);
     expect(result.current.error).toBeNull();
-    expect(fetch).toHaveBeenCalledOnce();
+    expect(fetch).toHaveBeenCalledWith(
+      expect.stringMatching(/\/resume$/),
+      expect.objectContaining({ credentials: "include" }),
+    );
   });
 
   it("should handle failed fetch requests", async () => {
@@ -129,6 +132,7 @@ describe("useEditResume", () => {
       expect.stringMatching(/\/resume$/),
       expect.objectContaining({
         method: "PUT",
+        credentials: "include",
         headers: { "Content-Type": "text/markdown; charset=utf-8" },
         body: content,
       }),

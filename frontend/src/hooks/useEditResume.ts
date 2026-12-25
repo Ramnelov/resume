@@ -75,7 +75,10 @@ export function useEditResume() {
         return;
       }
 
-      const response = await fetch(resumeUrl, { signal });
+      const response = await fetch(resumeUrl, {
+        signal,
+        credentials: "include",
+      });
 
       if (!response.ok) {
         throw new Error("Failed to fetch resume");
@@ -123,6 +126,7 @@ export function useEditResume() {
 
       const response = await fetch(resumeUrl, {
         method: "PUT",
+        credentials: "include",
         headers: {
           "Content-Type": "text/markdown; charset=utf-8",
         },

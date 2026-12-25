@@ -1,10 +1,12 @@
 import { Hono } from "hono";
 import { auth } from "./middlewares/auth";
+import { corsMiddleware } from "./middlewares/cors";
 import { Variables } from "./types/hono";
 import resume from "./routes/resume";
 
 const app = new Hono<{ Variables: Variables }>();
 
+app.use("/*", corsMiddleware);
 app.use("/*", auth);
 
 app.onError((err, c) => {

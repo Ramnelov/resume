@@ -66,6 +66,7 @@ jobs:
       API_DOMAIN: ${{ vars.API_DOMAIN }}
       FILES_BUCKET_NAME: ${{ vars.FILES_BUCKET_NAME }}
       VITE_RESUME_FILE: ${{ vars.RESUME_FILE }}
+      VITE_WEBSITE_DOMAIN: ${{ vars.WEBSITE_DOMAIN }}
 
     steps:
       - uses: actions/checkout@v7.0.1
