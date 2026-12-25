@@ -69,10 +69,7 @@ export function EditResume() {
       <main className="resume edit-resume">
         <EditResumeHeader />
         <div className="edit-resume-loading" role="status" aria-label="Loading resume">
-          <Skeleton className="h-5 w-32" />
-          <Skeleton className="mt-4 h-10 w-full" />
-          <Skeleton className="mt-3 h-10 w-full" />
-          <Skeleton className="mt-3 h-10 w-4/5" />
+          <Skeleton className="resume-spinner" />
         </div>
       </main>
     );

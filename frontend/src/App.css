@@ -344,8 +344,11 @@
 }
 
 .edit-resume-loading {
-  min-height: 60vh;
-  padding-top: 0.75rem;
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
 }
 
 .edit-resume-load-error {

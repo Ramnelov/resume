@@ -23,7 +23,7 @@ describe("Resume", () => {
     expect(screen.getByText("Software Engineer")).toBeInTheDocument();
   });
 
-  it("should display a loading spinner while loading", () => {
+  it("should display a loading status while loading", () => {
     vi.mocked(useResume).mockReturnValue({
       content: null,
       loading: true,
@@ -33,7 +33,7 @@ describe("Resume", () => {
 
     render(<Resume />);
 
-    expect(document.querySelector(".resume-spinner")).toBeInTheDocument();
+    expect(screen.getByRole("status", { name: "Loading resume" })).toBeInTheDocument();
     expect(screen.queryByText("Unable to load resume.")).not.toBeInTheDocument();
   });
 
