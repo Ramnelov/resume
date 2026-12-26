@@ -1,45 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
 
-const EXAMPLE_MARKDOWN = `# Welcome to Markdown
-
-This is **bold text** and this is *italic text*.
-
-## Features
-
-- First item
-- Second item
-- Third item
-
-## Numbered List
-
-1. Step one
-2. Step two
-3. Step three
-
-## Links
-
-[Visit OpenAI](https://openai.com)
-
-## Code
-
-Inline code: \`console.log("Hello World")\`
-
-## Blockquote
-
-> Markdown makes formatting plain text easy.
-
-## Table
-
-| Name | Age | Role |
-|---|---:|---|
-| Alice | 28 | Developer |
-| Bob | 32 | Designer |
-
----
-
-**That's it!** Markdown is simple and readable.
-`;
-
 interface EditResumeState {
   content: string | null;
   loading: boolean;
@@ -48,8 +8,9 @@ interface EditResumeState {
 }
 
 export function useEditResume() {
-  const apiDomain = import.meta.env.VITE_API_DOMAIN;
-  const resumeUrl = `https://${apiDomain}/resume`;
+  const resumeUrl = import.meta.env.DEV
+    ? "/api/resume"
+    : `https://${import.meta.env.VITE_API_DOMAIN}/resume`;
 
   const [state, setState] = useState<EditResumeState>({
     content: null,
@@ -65,15 +26,6 @@ export function useEditResume() {
         loading: true,
         error: null,
       }));
-
-      if (import.meta.env.DEV) {
-        setState((prev) => ({
-          ...prev,
-          content: EXAMPLE_MARKDOWN,
-          loading: false,
-        }));
-        return;
-      }
 
       const response = await fetch(resumeUrl, {
         signal,
@@ -114,15 +66,6 @@ export function useEditResume() {
         saving: true,
         error: null,
       }));
-
-      if (import.meta.env.DEV) {
-        setState((prev) => ({
-          ...prev,
-          content,
-          saving: false,
-        }));
-        return true;
-      }
 
       const response = await fetch(resumeUrl, {
         method: "PUT",

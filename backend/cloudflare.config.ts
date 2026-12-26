@@ -6,10 +6,11 @@ if (existsSync(".env")) {
   process.loadEnvFile(".env");
 }
 
+const isDevelopment = process.env.NODE_ENV === "development";
 const apiDomain = process.env.API_DOMAIN;
-const filesBucketName = process.env.FILES_BUCKET_NAME;
+const filesBucketName = isDevelopment ? "resume-local" : process.env.FILES_BUCKET_NAME;
 
-if (!apiDomain) {
+if (!isDevelopment && !apiDomain) {
   throw new Error("API_DOMAIN must be set to configure the backend domain.");
 }
 
@@ -35,7 +36,7 @@ export default {
       },
     },
     entrypoint: "./src/index.ts",
-    domains: [apiDomain],
+    ...(isDevelopment || !apiDomain ? {} : { domains: [apiDomain] }),
     env: {
       BUCKET: bindings.r2({ name: filesBucketName }),
     },

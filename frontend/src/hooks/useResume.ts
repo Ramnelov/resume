@@ -7,8 +7,9 @@ interface ResumeState {
 }
 
 export function useResume() {
-  const filesDomain = import.meta.env.VITE_FILES_DOMAIN;
-  const resumeFile = import.meta.env.VITE_RESUME_FILE;
+  const resumeUrl = import.meta.env.DEV
+    ? "/api/resume"
+    : `https://${import.meta.env.VITE_FILES_DOMAIN}/${import.meta.env.VITE_RESUME_FILE}`;
 
   const [state, setState] = useState<ResumeState>({
     content: null,
@@ -24,7 +25,7 @@ export function useResume() {
         error: null,
       }));
 
-      const response = await fetch(`https://${filesDomain}/${resumeFile}`, {
+      const response = await fetch(resumeUrl, {
         signal,
         cache: "no-cache",
       });

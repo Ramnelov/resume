@@ -1,13 +1,14 @@
 import { Hono } from "hono";
 import type { Bindings } from "../types/bindings";
 import type { Variables } from "../types/hono";
+import { MOCK_RESUME } from "../lib/mockResume";
 
 const resume = new Hono<{
   Bindings: Bindings;
   Variables: Variables;
 }>();
 
-const RESUME_FILE = import.meta.env.VITE_RESUME_FILE;
+const RESUME_FILE = import.meta.env.DEV ? "resume.md" : import.meta.env.VITE_RESUME_FILE;
 const FILES_DOMAIN = import.meta.env.VITE_FILES_DOMAIN;
 const FILES_ZONE_ID = import.meta.env.VITE_FILES_ZONE_ID;
 
@@ -27,17 +28,7 @@ async function invalidateResumeCache(token: string) {
   );
 
   if (!response.ok) {
-    if (!response.ok) {
-      const body = await response.text();
-
-      console.error("Cloudflare cache invalidation API returned an error", {
-        status: response.status,
-        statusText: response.statusText,
-        body,
-      });
-
-      throw new Error(`Cloudflare cache invalidation failed with status ${response.status}`);
-    }
+    throw new Error(`Cloudflare cache invalidation failed with status ${response.status}`);
   }
 
   const result: unknown = await response.json();
@@ -53,10 +44,23 @@ async function invalidateResumeCache(token: string) {
 }
 
 resume.get("/", async (c) => {
-  const object = await c.env.BUCKET.get(RESUME_FILE);
+  let object = await c.env.BUCKET.get(RESUME_FILE);
 
   if (!object) {
-    return c.json({ error: "Resume not found" }, 404);
+    if (!import.meta.env.DEV) {
+      return c.json({ error: "Resume not found" }, 404);
+    }
+
+    await c.env.BUCKET.put(RESUME_FILE, MOCK_RESUME, {
+      httpMetadata: {
+        contentType: "text/markdown; charset=utf-8",
+      },
+    });
+    object = await c.env.BUCKET.get(RESUME_FILE);
+
+    if (!object) {
+      throw new Error("Could not initialize the local resume in the R2 bucket.");
+    }
   }
 
   return c.text(await object.text());
@@ -71,12 +75,16 @@ resume.put("/", async (c) => {
     },
   });
 
-  try {
-    await invalidateResumeCache(c.env.CLOUDFLARE_CACHE_PURGE_TOKEN);
-  } catch (error) {
-    console.error("Resume was saved, but CDN cache invalidation failed:", error);
+  if (import.meta.env.DEV) {
+    console.info("Skipping resume cache invalidation in development.");
+  } else {
+    try {
+      await invalidateResumeCache(c.env.CLOUDFLARE_CACHE_PURGE_TOKEN);
+    } catch (error) {
+      console.error("Resume was saved, but CDN cache invalidation failed:", error);
 
-    return c.json({ error: "Resume was saved, but the CDN cache could not be refreshed." }, 502);
+      return c.json({ error: "Resume was saved, but the CDN cache could not be refreshed." }, 502);
+    }
   }
 
   return c.json({ success: true });
