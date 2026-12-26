@@ -617,9 +617,12 @@
 
 @media (max-width: 600px) {
   .edit-resume {
-    height: auto;
-    min-height: 100dvh;
-    overflow: visible;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    padding-block: 1rem;
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+    overflow: hidden;
   }
 
   .edit-resume-alert {
@@ -641,22 +644,22 @@
   }
 
   .edit-resume-editor {
-    flex: 0 0 auto;
+    flex: 1 1 auto;
     padding: 0.65rem;
   }
 
   .edit-resume-textarea {
-    height: 55dvh;
-    min-height: 12rem;
-    max-height: 60dvh;
-    flex: 0 0 auto;
+    height: 0;
+    min-height: 0;
+    max-height: none;
+    flex: 1 1 auto;
     padding: 0.9rem;
     font-size: 0.8rem;
-    resize: vertical;
+    resize: none;
   }
 
   .edit-resume-loading {
-    flex: 0 0 auto;
+    flex: 1 1 auto;
   }
 
   .edit-resume-actions {
