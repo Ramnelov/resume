@@ -37,7 +37,7 @@ describe("useResume", () => {
     });
 
     expect(fetch).toHaveBeenCalledWith(
-      expect.stringMatching(/^https:\/\/.*\/.*$/),
+      "/api/resume",
       expect.objectContaining({ cache: "no-cache" }),
     );
     expect(result.current.loading).toBe(false);

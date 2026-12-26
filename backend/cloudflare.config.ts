@@ -6,17 +6,8 @@ if (existsSync(".env")) {
   process.loadEnvFile(".env");
 }
 
-const isDevelopment = process.env.NODE_ENV === "development";
 const apiDomain = process.env.API_DOMAIN;
-const filesBucketName = isDevelopment ? "resume-local" : process.env.FILES_BUCKET_NAME;
-
-if (!isDevelopment && !apiDomain) {
-  throw new Error("API_DOMAIN must be set to configure the backend domain.");
-}
-
-if (!filesBucketName) {
-  throw new Error("FILES_BUCKET_NAME must be set to configure the R2 binding.");
-}
+const filesBucketName = process.env.FILES_BUCKET_NAME;
 
 export default {
   worker: {
@@ -36,9 +27,9 @@ export default {
       },
     },
     entrypoint: "./src/index.ts",
-    ...(isDevelopment || !apiDomain ? {} : { domains: [apiDomain] }),
+    ...(apiDomain ? { domains: [apiDomain] } : {}),
     env: {
-      BUCKET: bindings.r2({ name: filesBucketName }),
+      BUCKET: bindings.r2({ name: filesBucketName ?? "dev-bucket" }),
     },
   },
 } satisfies CloudflareConfig;

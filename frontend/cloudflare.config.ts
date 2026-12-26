@@ -6,11 +6,7 @@ if (existsSync(".env")) {
   process.loadEnvFile(".env");
 }
 
-const websiteDomain = process.env.WEBSITE_DOMAIN!;
-
-if (!websiteDomain) {
-  throw new Error("WEBSITE_DOMAIN must be set to configure the frontend domains.");
-}
+const websiteDomain = process.env.WEBSITE_DOMAIN;
 
 export default {
   worker: {
@@ -32,6 +28,6 @@ export default {
     assets: {
       notFoundHandling: "single-page-application",
     },
-    domains: [websiteDomain, `www.${websiteDomain}`],
+    ...(websiteDomain ? { domains: [websiteDomain, `www.${websiteDomain}`] } : {}),
   },
 } satisfies CloudflareConfig;

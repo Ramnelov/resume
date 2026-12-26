@@ -39,4 +39,4 @@ pnpm --filter frontend start
 pnpm --filter backend start
 ```
 
-Run the checks for all projects with `pnpm check`. Cloudflare build and deploy tasks still need their deployment environment values.
+Run the checks for all projects with `pnpm check`.

@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "nx run-many -t format:check typecheck lint build test",
+    "check": "nx run-many -t format:check typecheck lint build test --parallel=false",
     "prepare": "husky"
   },
   "devDependencies": {
