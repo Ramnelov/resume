@@ -42,12 +42,13 @@ describe("EditResume", () => {
   });
 
   it("should display an error message when loading fails", () => {
+    const fetchResume = vi.fn();
     vi.mocked(useEditResume).mockReturnValue({
       content: null,
       loading: false,
       saving: false,
       error: "Failed to fetch resume",
-      fetchResume: vi.fn(),
+      fetchResume,
       updateResume: vi.fn(),
       clearError: vi.fn(),
     });
@@ -56,6 +57,12 @@ describe("EditResume", () => {
 
     expect(screen.getByText("Unable to load resume")).toBeInTheDocument();
     expect(screen.getByText("Failed to fetch resume")).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Resume Markdown content" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Preview draft" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Reset draft" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Update resume" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Refetch resume" }));
+    expect(fetchResume).toHaveBeenCalledOnce();
   });
 
   it("should render the published resume content in the editor", () => {

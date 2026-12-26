@@ -1,8 +1,7 @@
 import ReactMarkdown from "react-markdown";
-import { CircleAlert } from "lucide-react";
+import { CircleAlert, RotateCw } from "lucide-react";
 import { useResume } from "../hooks/useResume";
 import { Skeleton } from "./ui/skeleton";
-import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
 import { Button } from "./ui/button";
 
 function ResumeLoading() {
@@ -15,16 +14,21 @@ function ResumeLoading() {
 
 function ResumeError() {
   return (
-    <Alert variant="destructive" className="resume-error">
-      <CircleAlert aria-hidden="true" />
-      <AlertTitle>Unable to load resume.</AlertTitle>
-      <AlertDescription>
-        <p className="resume-error-message">Something went wrong while fetching the resume.</p>
-        <Button variant="outline" onClick={() => window.location.reload()}>
-          Reload page
-        </Button>
-      </AlertDescription>
-    </Alert>
+    <div className="resume-error" role="alert">
+      <div className="resume-error-icon" aria-hidden="true">
+        <CircleAlert />
+      </div>
+      <h1>Unable to load resume.</h1>
+      <p>Something went wrong while fetching the resume.</p>
+      <Button
+        variant="outline"
+        className="resume-error-action"
+        onClick={() => window.location.reload()}
+      >
+        <RotateCw aria-hidden="true" />
+        Reload page
+      </Button>
+    </div>
   );
 }
 

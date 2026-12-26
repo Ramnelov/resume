@@ -1,6 +1,15 @@
 import ReactMarkdown from "react-markdown";
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, CircleAlert, Eye, LoaderCircle, RotateCcw, Save, X } from "lucide-react";
+import {
+  CheckCircle2,
+  CircleAlert,
+  Eye,
+  LoaderCircle,
+  RotateCcw,
+  RotateCw,
+  Save,
+  X,
+} from "lucide-react";
 import { useEditResume } from "../hooks/useEditResume";
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "./ui/alert";
 import { Textarea } from "./ui/textarea";
@@ -59,7 +68,8 @@ function EditResumeHeader({
 }
 
 export function EditResume() {
-  const { content, loading, saving, error, updateResume, clearError } = useEditResume();
+  const { content, loading, saving, error, fetchResume, updateResume, clearError } =
+    useEditResume();
 
   const [draft, setDraft] = useState("");
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -136,12 +146,45 @@ export function EditResume() {
   if (content === null) {
     return (
       <main className="resume edit-resume">
-        <EditResumeHeader />
-        <Alert variant="destructive" className="edit-resume-load-error">
-          <CircleAlert aria-hidden="true" />
-          <AlertTitle>Unable to load resume</AlertTitle>
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
+        <EditResumeHeader
+          onPreview={() => setPreviewOpen(true)}
+          previewDisabled
+          onReset={handleReset}
+          resetDisabled
+        />
+        <section className="edit-resume-editor" aria-label="Resume editor">
+          <div className="edit-resume-toolbar">
+            <label htmlFor="resume-markdown" className="edit-resume-label">
+              Markdown
+            </label>
+          </div>
+          <div className="edit-resume-load-error">
+            <Textarea
+              id="resume-markdown"
+              value=""
+              disabled
+              aria-label="Resume Markdown content"
+              className="edit-resume-textarea"
+            />
+            <div className="edit-resume-load-error-content" role="alert">
+              <div className="edit-resume-load-error-icon" aria-hidden="true">
+                <CircleAlert />
+              </div>
+              <h2>Unable to load resume</h2>
+              <p>{error}</p>
+              <Button variant="outline" onClick={() => void fetchResume()}>
+                <RotateCw aria-hidden="true" />
+                Refetch resume
+              </Button>
+            </div>
+          </div>
+        </section>
+        <footer className="edit-resume-actions">
+          <Button disabled>
+            <Save aria-hidden="true" />
+            Update resume
+          </Button>
+        </footer>
       </main>
     );
   }
