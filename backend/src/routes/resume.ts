@@ -76,12 +76,18 @@ resume.put("/", async (c) => {
   });
 
   if (import.meta.env.DEV) {
-    console.info("Skipping resume cache invalidation in development.");
+    console.info({
+      event: "resume_cache_invalidation_skipped",
+      message: "Skipping resume cache invalidation in development.",
+    });
   } else {
     try {
       await invalidateResumeCache(c.env.CLOUDFLARE_CACHE_PURGE_TOKEN);
     } catch (error) {
-      console.error("Resume was saved, but CDN cache invalidation failed:", error);
+      console.error(error, {
+        event: "resume_cache_invalidation_failed",
+        message: "Resume was saved, but CDN cache invalidation failed.",
+      });
 
       return c.json({ error: "Resume was saved, but the CDN cache could not be refreshed." }, 502);
     }

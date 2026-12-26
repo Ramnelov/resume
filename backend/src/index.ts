@@ -10,7 +10,7 @@ app.use("/*", corsMiddleware);
 app.use("/*", auth);
 
 app.onError((err, c) => {
-  console.error("Request failed:", err);
+  console.error(err, { event: "request_failed", message: "Request failed" });
 
   return c.json({ error: "Internal server error" }, 500);
 });
