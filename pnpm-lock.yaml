@@ -193,8 +193,8 @@ catalogs:
       specifier: 2.2.3
       version: 2.2.3
     '@cloudflare/workers-types':
-      specifier: 5.20261223.1
-      version: 5.20261223.1
+      specifier: 5.20261225.1
+      version: 5.20261225.1
     '@fontsource-variable/inter':
       specifier: 5.3.2
       version: 5.3.2
@@ -344,7 +344,7 @@ importers:
         version: 2.2.3(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.0))(workerd@1.20261217.1)
       '@cloudflare/workers-types':
         specifier: 'catalog:'
-        version: 5.20261223.1
+        version: 5.20261225.1
       cf:
         specifier: 'catalog:'
         version: 1.4.0(@types/node@26.6.12)
@@ -739,8 +739,8 @@ packages:
   '@cloudflare/workers-types@5.20261217.1':
     resolution: {integrity: sha512-0Mav2trcrOoKasQhMZ23WjvmwMMRGfM2obbKsn24dWEq6i/75pZHy/4qNLkqrPQZjNG1N02o3zZokwbw74Zdqg==}
 
-  '@cloudflare/workers-types@5.20261223.1':
-    resolution: {integrity: sha512-PEjuRkN/BvRDV2Wi56s2LQLjmQplNfApEa9eA27NLV+Nk5NGjSpoharpasnc16Dxs7TesTsu+fsN3FOqXdGiHA==}
+  '@cloudflare/workers-types@5.20261225.1':
+    resolution: {integrity: sha512-3c/yTUEo8Th4aKwTkBikA+Q00JJKyvAT94K6Akj3dsopC+x0buwN1znORnK9MxG7DCCTHDugozhUjRa/ej1SJg==}
 
   '@cspotcode/source-map-support@0.8.1':
     resolution: {integrity: sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==}
@@ -3790,7 +3790,7 @@ snapshots:
 
   '@cloudflare/workers-types@5.20261217.1': {}
 
-  '@cloudflare/workers-types@5.20261223.1': {}
+  '@cloudflare/workers-types@5.20261225.1': {}
 
   '@cspotcode/source-map-support@0.8.1':
     dependencies:
